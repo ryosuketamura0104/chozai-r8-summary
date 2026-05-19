@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>令和8年度 調剤報酬改定の概要 ｜ わかりやすいまとめ</title>
+<style>
+  :root {
+    --primary: #2c7a51;
+    --primary-light: #d4ecdd;
+    --accent: #e67e22;
+    --danger: #c0392b;
+    --new: #2980b9;
+    --bg: #f7faf8;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #d5e3dc;
+  }
+  * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+  header {
+    background: linear-gradient(135deg, var(--primary), #1f5d3d);
+    color: #fff;
+    padding: 48px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 1.8em; letter-spacing: 0.04em; line-height: 1.4; }
+  header .sub { margin-top: 8px; font-size: 0.9em; opacity: 0.9; }
+  header .meta { margin-top: 14px; font-size: 0.8em; opacity: 0.75; }
+
+  h2 {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 12px 16px;
+    border-left: 6px solid var(--primary);
+    margin-top: 48px;
+    border-radius: 4px;
+    font-size: 1.25em;
+    line-height: 1.5;
+  }
+  h3 {
+    color: var(--primary);
+    border-bottom: 2px dotted var(--border);
+    padding-bottom: 6px;
+    margin-top: 28px;
+    font-size: 1.08em;
+    line-height: 1.5;
+  }
+  h4 { color: var(--text); margin: 18px 0 8px; font-size: 1em; line-height: 1.5; }
+
+  .lead {
+    background: #fffbea;
+    border: 1px solid #f5e0a3;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-size: 0.95em;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+
+  .before, .after {
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 0.93em;
+  }
+  .before { background: #f0f3f5; border: 1px solid #d3dde2; }
+  .after  { background: #e8f6ef; border: 1px solid #a9d8be; }
+  .before h4, .after h4 { margin-top: 0; }
+  .before h4 { color: #555; }
+  .after h4 { color: var(--primary); }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-right: 6px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .tag-new    { background: var(--new); color: #fff; }
+  .tag-up     { background: #27ae60; color: #fff; }
+  .tag-down   { background: var(--danger); color: #fff; }
+  .tag-del    { background: #95a5a6; color: #fff; }
+  .tag-change { background: var(--accent); color: #fff; }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px -4px;
+    padding: 0 4px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 460px;
+    font-size: 0.9em;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  th { background: var(--primary-light); color: var(--primary); font-weight: 600; white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.highlight td { background: #fffae8; font-weight: 600; }
+
+  ul, ol { padding-left: 22px; }
+  li { margin: 5px 0; }
+
+  .point {
+    background: #fff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .note { color: var(--muted); font-size: 0.83em; line-height: 1.6; }
+  .strong { color: var(--danger); font-weight: bold; }
+  .pts { color: var(--primary); font-weight: bold; }
+
+  .toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin: 24px 0 32px;
+  }
+  .toc ol { margin: 8px 0; padding-left: 24px; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc li { margin: 6px 0; }
+
+  .deadline {
+    background: #fdecea;
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 22px 0;
+    text-align: center;
+    font-weight: bold;
+    color: var(--danger);
+    font-size: 1em;
+    line-height: 1.6;
+  }
+
+  .example {
+    background: linear-gradient(180deg, #fff8e1, #fff3cd);
+    border: 2px dashed #e6b800;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    position: relative;
+    font-size: 0.93em;
+  }
+  .example::before {
+    content: "ケーススタディ";
+    position: absolute;
+    top: -12px; left: 12px;
+    background: #e6b800;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.72em;
+    font-weight: bold;
+  }
+  .example h4 { color: #8b6914; margin-top: 6px; font-size: 0.98em; }
+  .example .verdict {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 6px;
+    border-left: 4px solid #e6b800;
+  }
+
+  .chart-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    margin: 16px 0;
+  }
+  .chart-title {
+    font-weight: bold;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+  }
+  svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .flow-box {
+    background: #fff;
+    border: 2px solid var(--primary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.85em;
+    min-width: 120px;
+    flex: 0 1 auto;
+  }
+  .flow-arrow { font-size: 1.4em; color: var(--primary); }
+
+  .disclaimer {
+    background: #fffbea;
+    border: 1px solid #f5e0a3;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 0.88em;
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.83em;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 14px 60px; }
+    header { padding: 32px 16px; }
+    header h1 { font-size: 1.4em; }
+    header .sub { font-size: 0.85em; }
+    h2 { font-size: 1.1em; padding: 10px 12px; margin-top: 36px; }
+    h3 { font-size: 1em; }
+    .card { padding: 14px 16px; border-radius: 8px; }
+    .before, .after { padding: 14px; }
+    .example { padding: 16px 14px 14px; }
+    .flow-box { min-width: 100px; font-size: 0.8em; padding: 8px 10px; }
+    .toc { padding: 14px 18px; }
+    .deadline { font-size: 0.95em; padding: 14px; }
+    table { font-size: 0.82em; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>令和8年度 調剤報酬改定の概要</h1>
+  <div class="sub">厚生労働省保険局医療課 ｜ 令和8年3月5日版</div>
+  <div class="meta">施行日：令和8年6月1日（薬価は令和8年4月1日）</div>
+</header>
+
+<div class="container">
+
+<div class="lead">
+  <strong>このページの目的：</strong>
+  全59ページの公式資料を、薬局・薬剤師の実務目線で「何が変わったか」がすぐ分かるように整理しました。
+  項目ごとに <span class="tag tag-new">新設</span> <span class="tag tag-up">引上げ</span>
+  <span class="tag tag-down">減算/引下げ</span> <span class="tag tag-del">廃止</span>
+  <span class="tag tag-change">要件変更</span> のラベルを付け、<strong>具体的な薬局のケーススタディ</strong>も交えて解説しています。
+</div>
+
+<div class="toc">
+  <strong>目次</strong>
+  <ol>
+    <li><a href="#sec1">全体像 ― 改定率と4本柱</a></li>
+    <li><a href="#sec2">「薬局ビジョン」10年の現状</a></li>
+    <li><a href="#sec3">物価・賃金上昇への対応</a></li>
+    <li><a href="#sec4">調剤基本料の見直し（点数マップ付き）</a></li>
+    <li><a href="#sec5">門前薬局・モール薬局への減算</a></li>
+    <li><a href="#sec6">敷地内薬局（特別調剤基本料A）の調整</a></li>
+    <li><a href="#sec7">体制加算の再編</a></li>
+    <li><a href="#sec8">かかりつけ薬剤師の評価</a></li>
+    <li><a href="#sec9">在宅訪問薬剤管理指導</a></li>
+    <li><a href="#sec10">調剤管理料・残薬対策</a></li>
+    <li><a href="#sec11">その他の改定事項</a></li>
+    <li><a href="#sec12">施設基準の届出スケジュール</a></li>
+  </ol>
+</div>
+
+<h2 id="sec1">1. 全体像 ― 改定率と4本柱</h2>
+
+<div class="card">
+  <h3>診療報酬全体の改定率</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>改定率</th><th>備考</th></tr>
+      <tr class="highlight"><td>診療報酬（本体）</td><td class="num pts">+3.09%</td><td>R8・R9の2年度平均（R8：+2.41%、R9：+3.77%）</td></tr>
+      <tr><td>うち 賃上げ分</td><td class="num">+1.70%</td><td>薬局職員（40歳未満勤務薬剤師・事務員）も対象</td></tr>
+      <tr><td>うち 物価対応分</td><td class="num">+0.76%</td><td>保険薬局には+0.01%を配分</td></tr>
+      <tr><td>うち 経営環境緊急対応分</td><td class="num">+0.44%</td><td>保険薬局には+0.01%</td></tr>
+      <tr><td>後発品・在宅等の適正化</td><td class="num" style="color:var(--danger);">▲0.15%</td><td>効率化</td></tr>
+      <tr class="highlight"><td>調剤分（純粋）</td><td class="num pts">+0.08%</td><td>各科改定率：医科+0.28%、歯科+0.31%</td></tr>
+      <tr><td>薬価</td><td class="num" style="color:var(--danger);">▲0.86%</td><td>令和8年4月施行</td></tr>
+    </table>
+  </div>
+  <p class="note">薬局単独で見ると本体は+0.10%程度。一方で薬価は▲0.86%下がるため、経営的には「対人業務でいかに点数を取れるか」が一層重要になります。</p>
+</div>
+
+<div class="card">
+  <h3>調剤報酬改定の柱（4本）</h3>
+  <div class="flow">
+    <div class="flow-box">①<br>物価・賃金<br>上昇への対応</div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-box">②<br>地域の医薬品<br>供給拠点の<br>体制評価</div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-box">③<br>対人業務の<br>評価見直し</div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-box">④<br>その他<br>（届出等）</div>
+  </div>
+</div>
+
+<h2 id="sec2">2. 「薬局ビジョン」10年の現状 ― なぜ立地依存に厳しくなったのか</h2>
+
+<div class="card">
+  <h3>処方箋集中率の高い薬局（門前薬局）の割合は<strong>むしろ増加</strong></h3>
+  <p>平成27年の「患者のための薬局ビジョン」では <strong>2025年までに全薬局がかかりつけ機能</strong>、<strong>2035年に立地も地域へ移行</strong>を目標としていましたが、現実は逆方向に進んでいます。</p>
+
+  <div class="chart-wrap">
+    <div class="chart-title">処方箋集中率の高い薬局数の推移</div>
+    <svg viewBox="0 0 600 280" role="img" aria-label="集中率の高い薬局数の推移グラフ">
+      <line x1="60" y1="240" x2="580" y2="240" stroke="#999" stroke-width="1"/>
+      <line x1="60" y1="20"  x2="60"  y2="240" stroke="#999" stroke-width="1"/>
+      <g font-size="13" fill="#666">
+        <text x="55" y="244" text-anchor="end">0%</text>
+        <text x="55" y="194" text-anchor="end">10%</text>
+        <text x="55" y="144" text-anchor="end">20%</text>
+        <text x="55" y="94"  text-anchor="end">30%</text>
+        <text x="55" y="44"  text-anchor="end">40%</text>
+      </g>
+      <rect x="120" y="170" width="80" height="70" fill="#a9c9e0"/>
+      <rect x="220" y="153.5" width="80" height="86.5" fill="#2980b9"/>
+      <text x="160" y="165" text-anchor="middle" font-size="15" font-weight="bold" fill="#444">14.0%</text>
+      <text x="260" y="148" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">17.3%</text>
+      <rect x="360" y="78.5" width="80" height="161.5" fill="#f0b27a"/>
+      <rect x="460" y="43.5" width="80" height="196.5" fill="#d35400"/>
+      <text x="400" y="73"  text-anchor="middle" font-size="15" font-weight="bold" fill="#444">32.5%</text>
+      <text x="500" y="38"  text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">39.3%</text>
+      <g font-size="13" fill="#333">
+        <text x="160" y="258" text-anchor="middle">2015年</text>
+        <text x="260" y="258" text-anchor="middle">2024年</text>
+        <text x="400" y="258" text-anchor="middle">2015年</text>
+        <text x="500" y="258" text-anchor="middle">2024年</text>
+      </g>
+      <text x="210" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#2980b9">集中率95%以上</text>
+      <text x="450" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#d35400">集中率85%以上</text>
+    </svg>
+    <p class="note" style="text-align:center;">出典：H27.7.1および R6.8.1 厚生局届出より（n=45,147 → n=60,086）</p>
+  </div>
+
+  <p>つまり、ビジョン策定から10年経っても、特定の医療機関に依存する薬局はむしろ増加。<strong>「だから今回の改定で立地依存に厳しくなる」</strong>という流れです。</p>
+</div>
+
+<h2 id="sec3">3. 物価・賃金上昇への対応</h2>
+
+<div class="card">
+  <h3>新設された2つの評価</h3>
+  <div class="grid">
+    <div class="after">
+      <h4><span class="tag tag-new">新設</span>調剤ベースアップ評価料</h4>
+      <p style="font-size:1.4em;"><span class="pts">4点</span>（処方箋受付1回につき）</p>
+      <ul>
+        <li>令和9年6月以降は<strong>8点</strong>に倍増予定（所定点数の200/100）</li>
+        <li>対象：40歳未満の勤務薬剤師＋事務職員の賃金改善</li>
+        <li>賃上げ目標：R8・R9 ともに <strong>+3.2%</strong>（事務員は+5.7%）</li>
+      </ul>
+    </div>
+    <div class="after">
+      <h4><span class="tag tag-new">新設</span>調剤物価対応料</h4>
+      <p style="font-size:1.4em;"><span class="pts">1点</span>（3月に1回限り）</p>
+      <ul>
+        <li>令和9年6月以降は<strong>2点</strong>に倍増予定（所定点数の200/100）</li>
+        <li>処方箋を提出した患者に調剤した場合に算定</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example">
+    <h4>例：月間処方箋受付回数 1,500回の薬局Aの場合</h4>
+    <ul>
+      <li>ベースアップ評価料：4点 × 1,500回 = 6,000点／月 ＝ <strong>60,000円／月</strong></li>
+      <li>物価対応料：1点 × 患者数（仮に同月800人） ＝ 800点 ＝ <strong>8,000円／月</strong></li>
+    </ul>
+    <div class="verdict">合計で<strong>月7万円程度</strong>の増収が見込めます。これを若手薬剤師と事務員の賃上げに回すことが想定されています。</div>
+  </div>
+</div>
+
+<h2 id="sec4">4. 調剤基本料の見直し（点数マップ付き）</h2>
+
+<div class="card">
+  <h3>点数の引き上げと区分整理</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>対象</th><th>改定前</th><th>改定後</th></tr>
+      <tr><td>調剤基本料1</td><td>標準的な薬局（面分業型）</td><td class="num">45点</td><td class="num pts">47点（+2）</td></tr>
+      <tr><td>調剤基本料2</td><td>処方箋集中率の高い大型門前等</td><td class="num">29点</td><td class="num pts">30点（+1）</td></tr>
+      <tr><td>調剤基本料3-①</td><td>同一グループ 月3.5万〜40万回／集中率85%超</td><td class="num">24点</td><td class="num pts">25点（+1）</td></tr>
+      <tr><td>調剤基本料3-②</td><td>同一グループ 月40万回超／集中率85%超</td><td class="num">19点</td><td class="num pts">20点（+1）</td></tr>
+      <tr><td>調剤基本料3-③</td><td>同一グループ 月40万回超／集中率85%以下</td><td class="num">35点</td><td class="num pts">37点（+2）</td></tr>
+      <tr><td>特別調剤基本料A</td><td>敷地内薬局</td><td class="num">5点</td><td class="num">5点（据置）</td></tr>
+      <tr><td>特別調剤基本料B</td><td>未届出</td><td class="num">3点</td><td class="num">3点（据置）</td></tr>
+    </table>
+  </div>
+  <p class="note">面分業型（調剤基本料1）と集中率85%以下の大型チェーン薬局（3-③）の引き上げ幅が+2点と相対的に大きく、面分業推進の意図が読み取れます。</p>
+</div>
+
+<div class="card">
+  <h3>あなたの薬局はどの区分？ ― 受付回数×集中率マップ</h3>
+
+  <div class="chart-wrap">
+    <div class="chart-title">大型チェーン薬局 以外（小〜中規模）</div>
+    <svg viewBox="0 0 480 320" role="img" aria-label="調剤基本料マップ（小中規模薬局）">
+      <line x1="80" y1="280" x2="450" y2="280" stroke="#333" stroke-width="1.5"/>
+      <line x1="80" y1="40"  x2="80"  y2="280" stroke="#333" stroke-width="1.5"/>
+      <rect x="80"  y="40"  width="120" height="120" fill="#fce4ec" stroke="#c2185b" stroke-dasharray="4 3"/>
+      <rect x="200" y="40"  width="250" height="120" fill="#ffe0b2" stroke="#e65100"/>
+      <rect x="80"  y="160" width="170" height="120" fill="#c8e6c9" stroke="#2e7d32"/>
+      <rect x="250" y="160" width="200" height="120" fill="#ffe0b2" stroke="#e65100"/>
+      <text x="140" y="100" text-anchor="middle" font-size="13" fill="#c2185b">都市部のみ</text>
+      <text x="140" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#c2185b">調剤基本料2</text>
+      <text x="140" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2185b">30点</text>
+      <text x="325" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">調剤基本料2</text>
+      <text x="325" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">30点</text>
+      <text x="165" y="220" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">調剤基本料1</text>
+      <text x="165" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">47点</text>
+      <text x="350" y="215" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100">調剤基本料2</text>
+      <text x="350" y="232" text-anchor="middle" font-size="10" fill="#e65100">上位3医療機関</text>
+      <text x="350" y="246" text-anchor="middle" font-size="10" fill="#e65100">集中率70%超</text>
+      <text x="350" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">30点</text>
+      <text x="30" y="160" font-size="13" fill="#333" transform="rotate(-90 30 160)">処方箋集中率</text>
+      <text x="80" y="305" font-size="12" fill="#666" text-anchor="middle">0</text>
+      <text x="200" y="305" font-size="11" fill="#666" text-anchor="middle">600/1,800回</text>
+      <text x="380" y="305" font-size="12" fill="#666" text-anchor="middle">4,000回</text>
+      <text x="265" y="320" font-size="13" fill="#333" text-anchor="middle">処方箋の受付回数 →</text>
+      <text x="65" y="50" font-size="12" fill="#666" text-anchor="end">100%</text>
+      <text x="65" y="165" font-size="12" fill="#666" text-anchor="end">85%</text>
+      <text x="65" y="285" font-size="12" fill="#666" text-anchor="end">0%</text>
+      <line x1="250" y1="160" x2="250" y2="280" stroke="#999" stroke-dasharray="3 3"/>
+    </svg>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">大型チェーン薬局（グループ月40万回超 等）</div>
+    <svg viewBox="0 0 480 280" role="img" aria-label="調剤基本料マップ（大型チェーン）">
+      <line x1="80" y1="240" x2="450" y2="240" stroke="#333" stroke-width="1.5"/>
+      <line x1="80" y1="20"  x2="80"  y2="240" stroke="#333" stroke-width="1.5"/>
+      <rect x="80"  y="20"  width="170" height="100" fill="#bbdefb" stroke="#1565c0"/>
+      <rect x="250" y="20"  width="200" height="100" fill="#fff9c4" stroke="#f57f17"/>
+      <rect x="80"  y="120" width="170" height="120" fill="#c8e6c9" stroke="#2e7d32"/>
+      <rect x="250" y="120" width="200" height="120" fill="#ffccbc" stroke="#bf360c"/>
+      <text x="165" y="60"  text-anchor="middle" font-size="14" font-weight="bold" fill="#1565c0">調剤基本料3-①</text>
+      <text x="165" y="80"  text-anchor="middle" font-size="16" font-weight="bold" fill="#1565c0">25点</text>
+      <text x="350" y="60"  text-anchor="middle" font-size="14" font-weight="bold" fill="#f57f17">調剤基本料3-②</text>
+      <text x="350" y="80"  text-anchor="middle" font-size="16" font-weight="bold" fill="#f57f17">20点</text>
+      <text x="165" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">調剤基本料1</text>
+      <text x="165" y="195" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">47点</text>
+      <text x="165" y="215" text-anchor="middle" font-size="12" fill="#2e7d32">または 30点</text>
+      <text x="350" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#bf360c">調剤基本料3-③</text>
+      <text x="350" y="195" text-anchor="middle" font-size="16" font-weight="bold" fill="#bf360c">37点</text>
+      <text x="30" y="135" font-size="13" fill="#333" transform="rotate(-90 30 135)">処方箋集中率</text>
+      <text x="80" y="260" font-size="12" fill="#666" text-anchor="middle">0</text>
+      <text x="250" y="260" font-size="12" fill="#666" text-anchor="middle">3.5万回</text>
+      <text x="450" y="260" font-size="12" fill="#666" text-anchor="middle">40万回</text>
+      <text x="265" y="275" font-size="13" fill="#333" text-anchor="middle">グループ全体の処方箋受付回数 →</text>
+      <text x="65" y="30" font-size="12" fill="#666" text-anchor="end">100%</text>
+      <text x="65" y="125" font-size="12" fill="#666" text-anchor="end">85%</text>
+      <text x="65" y="245" font-size="12" fill="#666" text-anchor="end">0%</text>
+    </svg>
+  </div>
+
+  <ul>
+    <li><strong>「300店舗以上」のグループ区分は廃止</strong>。店舗数ではなく処方箋回数で判定する形に統一されました。</li>
+    <li>医療モール（医療ビレッジ含む）内の複数医療機関は、<strong>1つの医療機関とみなして集中率を計算</strong>するルールに変更。</li>
+    <li>介護老人福祉施設・サ高住・有料老人ホーム・認知症高齢者グループホーム等に入居する患者の処方箋は、集中率の計算から除外（単一建物の入居者が1人の場合は対象）。</li>
+  </ul>
+
+  <div class="example">
+    <h4>例1：駅前の独立薬局Bさん（受付月900回・集中率60%）</h4>
+    <p>都市部にあるが集中率は85%未満 → <strong>調剤基本料1（47点）</strong>。改定前より2点アップ。</p>
+  </div>
+
+  <div class="example">
+    <h4>例2：「ハッピーモール内科・小児科・皮膚科」の隣にある薬局Cさん（受付月1,200回）</h4>
+    <p>従来は「内科の処方箋／小児科／皮膚科」を別カウントして集中率を計算 → 例えば内科50%、小児科25%、皮膚科25%なら最大でも50%だった。</p>
+    <p>改定後は「<strong>モール全体を1つの医療機関とみなす</strong>」ため、合計100%に近い集中率に。<strong>調剤基本料2（30点）</strong>へ転落する可能性。</p>
+    <div class="verdict">モール薬局は特に影響大。集中率の試算を早めにやる必要があります。</div>
+  </div>
+</div>
+
+<h2 id="sec5">5. 門前薬局・モール薬局への減算 <span class="tag tag-new">新設</span></h2>
+
+<div class="card">
+  <h3>門前薬局等立地依存減算　<span class="strong">▲15点</span></h3>
+  <p>令和8年6月1日以降に<strong>新規開設</strong>する薬局が、以下のいずれかに該当すると <strong>調剤基本料から15点減算</strong>されます。</p>
+
+  <div class="chart-wrap">
+    <div class="chart-title">減算の対象になる立地パターン</div>
+    <svg viewBox="0 0 700 240" role="img" aria-label="立地依存減算の対象パターン">
+      <g>
+        <text x="115" y="20" font-size="14" font-weight="bold" fill="#c2185b" text-anchor="middle">①病院敷地100m以内</text>
+        <rect x="40" y="40" width="150" height="140" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+        <text x="115" y="65" font-size="13" font-weight="bold" fill="#e65100" text-anchor="middle">A病院（200床以上）</text>
+        <text x="115" y="82" font-size="12" fill="#e65100" text-anchor="middle">敷地境界線</text>
+        <circle cx="70" cy="130" r="8" fill="#1976d2"/>
+        <text x="70" y="148" font-size="11" text-anchor="middle">薬局</text>
+        <circle cx="115" cy="155" r="8" fill="#1976d2"/>
+        <text x="115" y="173" font-size="11" text-anchor="middle">薬局</text>
+        <circle cx="155" cy="130" r="8" fill="#1976d2"/>
+        <text x="155" y="148" font-size="11" text-anchor="middle">薬局</text>
+        <text x="115" y="205" font-size="11" fill="#666" text-anchor="middle">100m以内に他薬局2以上＋集中率85%超</text>
+        <text x="115" y="222" font-size="12" fill="#c2185b" text-anchor="middle" font-weight="bold">→ 減算対象</text>
+      </g>
+      <g>
+        <text x="350" y="20" font-size="14" font-weight="bold" fill="#c2185b" text-anchor="middle">②自薬局50m内に他薬局2以上</text>
+        <circle cx="350" cy="120" r="60" fill="#fff3e0" stroke="#e65100" stroke-dasharray="5 3"/>
+        <text x="350" y="80" font-size="12" fill="#e65100" text-anchor="middle">半径50m</text>
+        <circle cx="350" cy="120" r="10" fill="#d32f2f"/>
+        <text x="350" y="140" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">自</text>
+        <circle cx="310" cy="105" r="8" fill="#1976d2"/>
+        <circle cx="390" cy="135" r="8" fill="#1976d2"/>
+        <text x="310" y="123" font-size="11" text-anchor="middle">他</text>
+        <text x="390" y="153" font-size="11" text-anchor="middle">他</text>
+        <text x="350" y="205" font-size="11" fill="#666" text-anchor="middle">＋集中率85%超</text>
+        <text x="350" y="222" font-size="12" fill="#c2185b" text-anchor="middle" font-weight="bold">→ 減算対象</text>
+      </g>
+      <g>
+        <text x="585" y="20" font-size="14" font-weight="bold" fill="#c2185b" text-anchor="middle">③医療モール内</text>
+        <rect x="510" y="40" width="150" height="140" fill="#e1f5fe" stroke="#0277bd" stroke-width="1.5"/>
+        <text x="585" y="58" font-size="12" font-weight="bold" fill="#0277bd" text-anchor="middle">MEDICAL MALL</text>
+        <rect x="520" y="68" width="60" height="22" fill="#fff" stroke="#0277bd"/>
+        <text x="550" y="83" font-size="11" text-anchor="middle">内科</text>
+        <rect x="590" y="68" width="60" height="22" fill="#fff" stroke="#0277bd"/>
+        <text x="620" y="83" font-size="11" text-anchor="middle">小児科</text>
+        <rect x="520" y="95" width="60" height="22" fill="#fff" stroke="#0277bd"/>
+        <text x="550" y="110" font-size="11" text-anchor="middle">皮膚科</text>
+        <rect x="590" y="95" width="60" height="22" fill="#fff" stroke="#0277bd"/>
+        <text x="620" y="110" font-size="11" text-anchor="middle">整形外科</text>
+        <rect x="555" y="135" width="60" height="30" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+        <text x="585" y="155" font-size="12" font-weight="bold" fill="#c62828" text-anchor="middle">PHARMACY</text>
+        <text x="585" y="205" font-size="11" fill="#666" text-anchor="middle">同一建物・敷地＋集中率85%超</text>
+        <text x="585" y="222" font-size="12" fill="#c2185b" text-anchor="middle" font-weight="bold">→ 減算対象</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="note">「都市部」とは特別区または政令指定都市。ただし水平距離500m以内に他薬局がない地点は除く。<br>
+  <strong>経過措置：</strong>令和8年5月31日時点で既に保険指定を受けている薬局は、当面この減算の対象外。</p>
+
+  <div class="example">
+    <h4>例：令和8年7月にショッピングモール内に新規開設する薬局Dさん</h4>
+    <p>モール内に内科クリニックがあり、処方箋の9割がそこから来る見込み → 集中率90%。</p>
+    <div class="verdict">調剤基本料2（30点）から<strong>15点減算</strong>されて<strong>実質15点</strong>に。1日100回受付なら月45万円程度の減収インパクト。</div>
+  </div>
+</div>
+
+<h2 id="sec6">6. 敷地内薬局（特別調剤基本料A）の調整</h2>
+
+<div class="card">
+  <h3>へき地は救済、都市の同一建物・オンライン診療施設は厳格化</h3>
+  <div class="grid">
+    <div class="after">
+      <h4><span class="tag tag-up">緩和</span>へき地の村営診療所内の薬局</h4>
+      <p>地方公共団体の土地・診療所敷地内の薬局でも、以下すべて満たせば <strong>調剤基本料1（47点）</strong>を算定可。</p>
+      <ul>
+        <li>へき地医療として都道府県知事に認められた診療所</li>
+        <li>水平距離 <strong>4km以内に他の保険薬局がない</strong></li>
+        <li>処方箋受付回数が月2,500回以下</li>
+      </ul>
+    </div>
+    <div class="after">
+      <h4><span class="tag tag-change">厳格化</span>同一建物内・オンライン診療施設</h4>
+      <ul>
+        <li>「同一建物内に診療所がある場合は除く」という<strong>除外規定を撤廃</strong></li>
+        <li>同一敷地内に<strong>オンライン診療受診施設</strong>を設置する場合も、特別調剤基本料Aの対象に</li>
+      </ul>
+      <p class="note">経過措置：令和8年3月4日時点で建物内に既に診療所が所在しており、新たな不動産取引等の関係を持たない場合は当面該当しないとみなす。</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <h4>例：人口500人の山間部 ― 村営診療所の隣にある「むらやま薬局」</h4>
+    <p>これまでは敷地内薬局として特別調剤基本料A（5点）止まりだった。今後は4km圏内に他薬局がないため<strong>調剤基本料1（47点）</strong>を算定でき、地域医療の灯を守りやすくなる。</p>
+  </div>
+
+  <div class="example">
+    <h4>例：駅ナカに薬局＋オンライン診療ブースを併設する事業者</h4>
+    <p>「薬局でオンライン診療を受けて、そのまま隣で調剤」という導線は患者誘引にあたるため、<strong>特別調剤基本料A（5点）</strong>に格下げされ厳格に管理される。</p>
+  </div>
+</div>
+
+<h2 id="sec7">7. 体制加算の再編</h2>
+
+<div class="card">
+  <h3>地域支援体制加算と後発品調剤体制加算を統合 → 新しい加算へ</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">体制加算の再編イメージ</div>
+    <svg viewBox="0 0 700 200" role="img" aria-label="体制加算の再編">
+      <rect x="20"  y="40" width="180" height="50" fill="#f0f3f5" stroke="#7f8c8d"/>
+      <text x="110" y="62" font-size="13" text-anchor="middle">地域支援体制加算1〜4</text>
+      <text x="110" y="80" font-size="12" text-anchor="middle" fill="#666">（地域医療への貢献）</text>
+      <rect x="20"  y="100" width="180" height="50" fill="#f0f3f5" stroke="#7f8c8d"/>
+      <text x="110" y="122" font-size="13" text-anchor="middle">後発医薬品調剤体制加算</text>
+      <text x="110" y="140" font-size="12" text-anchor="middle" fill="#666">（80% / 85% / 90%）</text>
+      <text x="290" y="105" font-size="36" fill="#2c7a51" text-anchor="middle">→</text>
+      <rect x="350" y="40" width="320" height="120" fill="#e8f6ef" stroke="#2c7a51" stroke-width="2"/>
+      <text x="510" y="65" font-size="14" font-weight="bold" fill="#2c7a51" text-anchor="middle">地域支援・医薬品供給対応体制加算（1〜5）</text>
+      <text x="510" y="90" font-size="12" fill="#2c7a51" text-anchor="middle">基本：後発品割合 85%以上＋医薬品譲渡実績</text>
+      <text x="510" y="108" font-size="12" fill="#2c7a51" text-anchor="middle">＋計画的調達・1ヶ月備蓄・単品単価交渉 等</text>
+      <text x="510" y="130" font-size="12" fill="#666" text-anchor="middle">後発品80%や90%のグラデーション評価は廃止</text>
+    </svg>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>新区分</th><th>対象薬局</th><th>点数</th><th>位置づけ</th></tr>
+      <tr><td>加算1</td><td>全薬局共通</td><td class="num pts">27点</td><td>医薬品安定供給の基本要件のみ</td></tr>
+      <tr><td>加算2</td><td>調剤基本料1の薬局</td><td class="num pts">59点</td><td>旧地域支援加算1相当</td></tr>
+      <tr><td>加算3</td><td>調剤基本料1の薬局</td><td class="num pts">67点</td><td>旧地域支援加算2相当（高難度）</td></tr>
+      <tr><td>加算4</td><td>調剤基本料1以外</td><td class="num pts">37点</td><td>旧地域支援加算3相当</td></tr>
+      <tr><td>加算5</td><td>調剤基本料1以外</td><td class="num pts">59点</td><td>旧地域支援加算4相当（高難度）</td></tr>
+    </table>
+  </div>
+
+  <h4>加算1の基本要件（8項目）</h4>
+  <ul>
+    <li>医薬品の安定供給に向けた計画的な調達・在庫管理</li>
+    <li>他の保険薬局への医薬品譲渡実績（同一グループは含めない）</li>
+    <li>医薬品供給不安等で入手困難時に、他薬局を探し患者紹介・処方変更照会等の適切な対応</li>
+    <li>重要供給確保医薬品（内用・外用）は1ヶ月程度の備蓄</li>
+    <li>原則、単品単価交渉の実施</li>
+    <li>卸への頻回配送・休日夜間配送・急配の過度な依頼を慎む</li>
+    <li>温度管理が必要な薬や在庫調整目的の卸返品を慎む</li>
+    <li>地域の医療機関・薬局と取扱品目の情報共有や事前取り決め（望ましい）</li>
+  </ul>
+
+  <p class="note"><strong>経過措置：</strong>令和8年3月31日時点で後発医薬品調剤体制加算1〜3を届出済みの薬局は、令和9年5月31日まで「<strong>後発品割合85%以上の要件</strong>を満たしているものとみなす」（加算1の他要件は別途必要）。</p>
+
+  <p class="note"><strong>施設基準の追加要件（令和8年6月以降に開設・改築・増築する場合のみ）：</strong>調剤室の面積が<strong>16平方メートル以上</strong>確保されていること。</p>
+</div>
+
+<div class="card">
+  <h3>在宅薬学総合体制加算 ― 個人宅訪問の評価を強化</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>改定前</th><th>改定後</th></tr>
+      <tr><td>加算1（在宅訪問体制あり）</td><td class="num">15点</td><td class="num pts">30点（倍増）</td></tr>
+      <tr><td>加算2 ― 単一建物1人（個人宅）の場合</td><td class="num">50点</td><td class="num pts">100点（新設・倍増）</td></tr>
+      <tr><td>加算2 ― それ以外（施設訪問など）</td><td class="num">50点</td><td class="num">50点（据置）</td></tr>
+    </table>
+  </div>
+  <h4>加算1の主な施設基準</h4>
+  <ul>
+    <li>在宅患者訪問薬剤管理指導の届出＋実績<strong>年48回以上</strong></li>
+    <li>開局時間外の在宅業務対応（在宅協力薬局との連携含む）</li>
+    <li>認知症・緩和医療・ターミナルケア等の研修や学会等への参加</li>
+    <li>麻薬小売業者の免許取得</li>
+    <li><strong>服薬管理指導料の「注1」（かかりつけ薬剤師による服薬管理指導）の届出</strong></li>
+  </ul>
+  <h4>加算2の追加要件</h4>
+  <ul>
+    <li>個人宅の訪問薬剤指導実績が<strong>年240回以上＋個人宅割合2割以上</strong>、または<strong>年480回以上＋個人宅割合1割以上</strong></li>
+    <li>常勤換算で3名以上の薬剤師が勤務、開局時間中は原則2名以上常勤</li>
+  </ul>
+
+  <div class="example">
+    <h4>例：訪問薬剤管理を年60回行っている薬局E（うち個人宅50回）</h4>
+    <p>個人宅50回 × 50点アップ ＝ <strong>+25,000円</strong>／年（加算2の引上げ効果）。施設訪問に比べ個人宅訪問の方が時間も労力もかかるため、評価の差別化が図られています。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>バイオ後続品調剤体制加算 <span class="tag tag-new">新設</span> <span class="pts">50点</span></h3>
+  <p>バイオ後続品（インスリン製剤を除く）を調剤した場合に算定。<strong>特別調剤基本料Aを算定する薬局では100分の10（5点）に減額</strong>されます。</p>
+  <h4>施設基準（通知）</h4>
+  <ul>
+    <li>調剤実績のあるバイオ医薬品の成分について、<strong>成分ごとに合算してバイオ後続品80%以上</strong>となる成分の数が、<strong>調剤実績がある成分数の60%以上</strong>であることが望ましい</li>
+    <li>バイオ後続品の調剤を積極的に行っている旨を、薬局の<strong>内側・外側の見えやすい場所</strong>に掲示</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>医療DX関係の整理</h3>
+  <div class="flow">
+    <div class="flow-box" style="background:#f0f3f5;">医療情報取得加算<br>（1点／年1回）</div>
+    <div class="flow-arrow">×</div>
+    <div class="flow-box" style="background:#f0f3f5;">医療DX推進体制<br>整備加算（10/8/6点）</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#e8f6ef;">電子的調剤情報<br>連携体制整備加算<br><strong>8点（月1回）</strong></div>
+  </div>
+  <p>新加算の要件：マイナ保険証利用率が <strong>30%以上</strong>（算定月の3か月前ベース）。</p>
+</div>
+
+<h2 id="sec8">8. かかりつけ薬剤師の評価</h2>
+
+<div class="card">
+  <h3>「包括評価」から「実績ベースの加算」へ転換</h3>
+  <div class="grid">
+    <div class="before">
+      <h4>これまで</h4>
+      <ul>
+        <li>かかりつけ薬剤師指導料（76点）<br><span class="tag tag-del">廃止</span></li>
+        <li>かかりつけ薬剤師包括管理料<br><span class="tag tag-del">廃止</span></li>
+      </ul>
+    </div>
+    <div class="after">
+      <h4>これから（服薬管理指導料に統合）</h4>
+      <p>服薬管理指導料の区分内で「かかりつけ薬剤師が行った場合」を明示</p>
+      <ul>
+        <li>3か月以内再来：かかりつけ薬剤師 <span class="pts">45点</span>／その他 <span class="pts">45点</span></li>
+        <li>それ以外の患者：かかりつけ薬剤師 <span class="pts">59点</span>／その他 <span class="pts">59点</span></li>
+      </ul>
+      <p class="note">点数は同額ですが、かかりつけ薬剤師が実施した実績が後述のフォローアップ加算・訪問加算の算定要件に紐づきます。</p>
+    </div>
+  </div>
+
+  <h3>新設された2つの実績加算</h3>
+  <div class="grid">
+    <div class="after">
+      <h4><span class="tag tag-new">新設</span>かかりつけ薬剤師フォローアップ加算</h4>
+      <p><span class="pts">50点（3月に1回）</span></p>
+      <p>前回調剤後、患者が次に処方箋を持参するまでの間に、<strong>電話等で服薬・残薬状況の継続確認と指導</strong>を行った場合。</p>
+    </div>
+    <div class="after">
+      <h4><span class="tag tag-new">新設</span>かかりつけ薬剤師訪問加算</h4>
+      <p><span class="pts">230点（6月に1回）</span></p>
+      <p><strong>患家に訪問して服薬管理・残薬確認</strong>を行い、その結果を医療機関に情報提供した場合。</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <h4>例：高血圧と糖尿病で複数医療機関にかかる75歳男性Fさん</h4>
+    <p>かかりつけ薬剤師の田中さんが、Fさんの調剤後2週間目に電話で「飲み忘れはありませんか？」と確認 → <strong>フォローアップ加算50点</strong>。<br>
+    1か月後、ご家族から「飲み残しがあるみたい」と相談 → 自宅訪問して残薬を整理し、医師へ報告書を提出 → <strong>訪問加算230点</strong>。</p>
+    <div class="verdict">継続的なケアの実績がきちんと点数化される設計に。実際にやった分だけ評価される仕組みです。</div>
+  </div>
+
+  <h4>かかりつけ薬剤師の要件</h4>
+  <ul>
+    <li>薬局勤務経験 <strong>3年以上</strong>（医療機関の薬剤部での勤務は1年を上限）</li>
+    <li>当該薬局に<strong>週31時間以上</strong>勤務（育休・介護休業等の措置時は週24時間・週4日以上）</li>
+    <li>当該薬局に継続して<strong>6か月以上在籍</strong></li>
+    <li>研修認定の取得、地域活動への参画</li>
+  </ul>
+
+  <h3>服用薬剤調整支援料2の見直し</h3>
+  <p><span class="tag tag-up">引上げ</span> 6種以上の内服薬を服用する患者について、<strong>かかりつけ薬剤師（研修受講者）</strong>が薬物療法の最適化を実施し、処方医に文書で提案した場合：</p>
+  <p style="font-size:1.3em;"><span class="pts">1,000点</span>（同一患者に6月1回、薬剤師1人につき月4回まで）　※令和9年6月1日適用</p>
+</div>
+
+<h2 id="sec9">9. 在宅訪問薬剤管理指導</h2>
+
+<div class="card">
+  <h3>算定間隔が「中6日以上」→「週1回」に</h3>
+  <p>夜間休日の連絡体制整備が要件に追加されました。連絡先電話番号・対応注意事項を、初回訪問時に文書で交付する必要があります（薬袋への記載でも可）。</p>
+</div>
+
+<div class="card">
+  <h3>新設された2つの加算</h3>
+  <div class="grid">
+    <div class="after">
+      <h4><span class="tag tag-new">新設</span>訪問薬剤管理医師同時指導料</h4>
+      <p><span class="pts">150点（6月に1回）</span></p>
+      <p>医師と薬剤師が同時に患家を訪問。ポリファーマシー対策・残薬対策の強化が目的。</p>
+    </div>
+    <div class="after">
+      <h4><span class="tag tag-new">新設</span>複数名薬剤管理指導訪問料</h4>
+      <p><span class="pts">300点</span></p>
+      <p>運動興奮・攻撃性のある患者で<strong>医師が複数名訪問の必要性を認めた場合</strong>、薬剤師以外の者と一緒に訪問。</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <h4>例：認知症で時々興奮状態になる80歳女性Gさん（個人宅）</h4>
+    <p>これまでは薬剤師1人で訪問してヒヤッとする場面もあったが、改定後はサポート役の事務員と2人で訪問できる → <strong>複数名訪問料300点</strong>を算定し、安全に服薬管理を実施。</p>
+  </div>
+</div>
+
+<h2 id="sec10">10. 調剤管理料・残薬対策</h2>
+
+<div class="card">
+  <h3>調剤管理料 ― 4区分から2区分へ簡素化</h3>
+  <div class="grid">
+    <div class="before">
+      <h4>これまで（4区分）</h4>
+      <ul>
+        <li>7日以下：4点</li>
+        <li>8〜14日：28点</li>
+        <li>15〜28日：50点</li>
+        <li>29日以上：60点</li>
+      </ul>
+    </div>
+    <div class="after">
+      <h4>これから（2区分）</h4>
+      <ul>
+        <li>長期処方（28日以上）：<span class="pts">60点</span></li>
+        <li>それ以外（27日以下）：<span class="pts">10点</span></li>
+      </ul>
+    </div>
+  </div>
+  <p><span class="tag tag-del">廃止</span>調剤管理加算（重複投薬チェック関連の3点加算）も廃止。</p>
+
+  <div class="example">
+    <h4>例：14日分の処方を受ける常連患者Hさん</h4>
+    <p>これまで28点だった調剤管理料は <strong>10点に減少</strong>（▲18点）。一方、後述の残薬調整加算や薬学的有害事象等防止加算で挽回する設計に。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>調剤時残薬調整加算 <span class="tag tag-new">新設</span></h3>
+  <p>残薬対策の実効性を高めるための新加算。患者・家族からの情報をもとに残薬が確認され、処方医の指示で <strong>7日分以上相当の調剤日数変更</strong> が行われた場合に算定。</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>パターン</th><th>点数</th></tr>
+      <tr><td>処方箋交付前に処方医に相談、提案が反映された処方箋を受付した場合（在宅患者）</td><td class="num pts">50点</td></tr>
+      <tr><td>在宅患者に対して実施（上記以外）</td><td class="num pts">50点</td></tr>
+      <tr><td>かかりつけ薬剤師により調剤日数変更を行った場合（上記以外）</td><td class="num pts">50点</td></tr>
+      <tr><td>その他（外来・通常の場合）</td><td class="num pts">30点</td></tr>
+    </table>
+  </div>
+  <p class="note">6日分以下の変更は調剤報酬明細書に理由を明記する必要あり。</p>
+</div>
+
+<div class="card">
+  <h3>薬学的有害事象等防止加算 <span class="tag tag-new">新設</span></h3>
+  <p>服用薬剤の一元的管理に基づく重複投薬等の照会の結果、<strong>処方変更</strong>が行われた場合（残薬関連を除く）。点数体系は残薬調整加算と同じ（50点／30点）。</p>
+  <p><span class="tag tag-del">廃止</span>これに伴い、重複投薬・相互作用等防止加算（40点／20点）・在宅患者重複投薬・相互作用等防止管理料は廃止。</p>
+
+  <div class="example">
+    <h4>例：A内科とB整形外科の処方箋を持参した患者Iさん</h4>
+    <p>薬剤師がお薬手帳・電子処方箋情報から重複投薬を発見し、A内科に照会 → 処方変更されて再発行 → <strong>薬学的有害事象等防止加算30点</strong>。<br>
+    さらに別日、残薬がたくさんあると申し出があり、調整して日数変更 → <strong>残薬調整加算30点</strong>。</p>
+  </div>
+</div>
+
+<h2 id="sec11">11. その他の改定事項</h2>
+
+<div class="card">
+  <h3>服薬指導の評価充実</h3>
+  <ul>
+    <li><strong>吸入薬指導加算</strong>：対象を「喘息・COPD（3月に1回）」から「<strong>吸入薬の投薬が行われている患者（6月に1回）</strong>」へ拡大。インフルエンザ患者も対象に。</li>
+    <li><strong>特定薬剤管理指導加算3 ②</strong>：バイオ後続品の品質・有効性・安全性の説明を対象に追加。</li>
+    <li><strong>無菌製剤処理加算</strong>：小児加算の対象を「6歳未満」→「<strong>15歳未満</strong>」に拡大。中心静脈栄養法用輸液は <span class="pts">237点</span>（旧137点）に引上げ。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>オンライン薬剤管理指導の一本化</h3>
+  <div class="flow">
+    <div class="flow-box" style="background:#f0f3f5;">在宅患者オンライン<br>薬剤管理指導料<br>（59点）</div>
+    <div class="flow-arrow">×</div>
+    <div class="flow-box" style="background:#f0f3f5;">在宅患者緊急<br>オンライン薬剤管理<br>指導料（59点）</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#e8f6ef;">服薬管理指導料<br>「情報通信機器を用<br>いた服薬指導」に統合</div>
+  </div>
+  <p>新区分の点数：3か月以内再来 45点／在宅で通院困難 59点／状態急変等 59点／その他 59点。</p>
+</div>
+
+<div class="card">
+  <h3>選定療養の見直し</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">長期収載品の選定療養 ― 患者負担が倍に</div>
+    <svg viewBox="0 0 600 160" role="img" aria-label="選定療養の負担割合変更">
+      <g transform="translate(120,80)">
+        <circle r="60" fill="#f5f5f5" stroke="#999" stroke-width="2"/>
+        <path d="M 0,0 L 0,-60 A 60,60 0 0,1 60,0 Z" fill="#81c784"/>
+        <text x="0" y="-8" text-anchor="middle" font-size="22" font-weight="bold" fill="#2e7d32">1/4</text>
+        <text x="0" y="12" text-anchor="middle" font-size="12" fill="#2e7d32">改定前</text>
+      </g>
+      <text x="300" y="90" text-anchor="middle" font-size="36" fill="#e67e22">→</text>
+      <g transform="translate(480,80)">
+        <circle r="60" fill="#f5f5f5" stroke="#999" stroke-width="2"/>
+        <path d="M 0,0 L 0,-60 A 60,60 0 0,1 0,60 Z" fill="#388e3c"/>
+        <text x="0" y="-8" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">1/2</text>
+        <text x="0" y="12" text-anchor="middle" font-size="12" fill="#fff">改定後</text>
+      </g>
+    </svg>
+    <p style="text-align:center;" class="note">後発品との薬価差のうち、患者負担割合が <strong>1/4 → 1/2</strong> に引き上げ</p>
+  </div>
+  <p><strong>時間外選定療養：</strong>薬局でも「開店時間外の特別料金」を徴収可能に。</p>
+</div>
+
+<div class="card">
+  <h3>栄養保持を目的とした医薬品の保険給付の適正化</h3>
+  <p>入院外の患者にエンシュア等のたん白アミノ酸製剤（経腸栄養剤）を投薬する場合、保険給付対象は次のいずれかに限定（処方箋・明細書への記載が必要）。</p>
+  <ul>
+    <li>手術後の患者である旨</li>
+    <li>経管で栄養補給を行っている患者である旨</li>
+    <li>食事から必要栄養を摂取困難な患者等で、医師が必要と判断した理由</li>
+  </ul>
+  <p class="note">対象品目例：イノラス／エネーボ／エンシュア・H／エンシュア・リキッド／ツインラインNF／ラコールNF</p>
+</div>
+
+<div class="card">
+  <h3>保険薬局および保険薬剤師療養担当規則関係</h3>
+  <ul>
+    <li><strong>バイオ後続品の備蓄に関する体制整備</strong>を保険薬局に義務化</li>
+    <li>バイオ医薬品の<strong>含量違い・類似する別剤形への変更調剤は不可</strong>（処方医への事前確認が必要）</li>
+    <li>ポイント等経済上の利益提供／介護施設等からの見返り要求による患者誘因の<strong>禁止を再周知</strong></li>
+  </ul>
+</div>
+
+<h2 id="sec12">12. 施設基準の届出スケジュール</h2>
+
+<div class="card">
+  <h3>新たに届出が必要な施設基準</h3>
+  <ul>
+    <li>調剤ベースアップ評価料</li>
+    <li>地域支援・医薬品供給対応体制加算</li>
+    <li>在宅薬学総合体制加算2（個人宅・施設区分の両方）</li>
+    <li>バイオ後続品調剤体制加算</li>
+    <li>服薬管理指導料の注1（かかりつけ薬剤師関連）</li>
+  </ul>
+  <p class="note">「電子的調剤情報連携体制整備加算」は名称変更のみのため、現に医療DX推進体制整備加算を算定中の薬局は改めての届出不要。</p>
+</div>
+
+<div class="card">
+  <h3>届出スケジュール早見表</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>項目</th><th>主な要件</th><th>実績判断期間</th><th>適用期間</th></tr>
+      <tr><td>調剤基本料</td><td>処方箋受付回数／集中率</td><td>前年5月1日〜当年4月末日（毎年5月判断）</td><td>当年6月1日〜翌年5月末日</td></tr>
+      <tr><td>地域支援・医薬品供給対応体制加算</td><td>在宅指導実績／服薬情報提供 等</td><td>後発品調剤割合は直近3か月、他は直近1年</td><td>当年6月1日〜翌年5月末日</td></tr>
+      <tr><td>在宅薬学総合体制加算</td><td>在宅患者への指導実績</td><td>前年5月1日〜当年4月末日</td><td>当年6月1日〜翌年5月末日</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3>減算に係る実績判断</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>減算</th><th>判断期間</th><th>減算期間</th></tr>
+      <tr><td>未妥結減算</td><td>4月1日〜9月末日の実績／11月末まで報告</td><td>翌年6月〜翌々年5月末</td></tr>
+      <tr><td>かかりつけ減算</td><td>前年5月〜当年4月末の1年実績</td><td>当年6月〜翌年5月末</td></tr>
+      <tr><td>手帳減算</td><td>前年5月〜当年4月末の1年実績</td><td>随時</td></tr>
+      <tr><td>後発医薬品減算</td><td>直近3か月（毎月判断）</td><td>次回報告月まで</td></tr>
+      <tr><td>門前薬局等立地依存減算</td><td>前年5月〜当年4月末の1年実績</td><td>当年6月〜翌年5月末</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="deadline">
+  ⚠ 令和8年6月1日からの算定には、<br>
+  <span style="font-size:1.2em;">令和8年5月7日 〜 6月1日（必着）</span><br>
+  までに地方厚生（支）局への届出が必要です。<br>
+  <span style="font-size:0.9em; font-weight:normal;">締切日直前は集中するため、早めの提出を推奨。</span>
+</div>
+
+<div class="card">
+  <h3>オンライン申請が便利</h3>
+  <ul>
+    <li>「保険医療機関等電子申請・届出等システム」で<strong>324種の施設基準</strong>がオンライン申請可</li>
+    <li>月〜土（8時〜21時）の間、いつでも即時受付</li>
+    <li>郵送費削減・ペーパーレス・入力チェックで差戻しリスク軽減</li>
+    <li>YouTube「厚生労働省公式チャンネル」内に解説動画あり</li>
+  </ul>
+</div>
+
+<div class="disclaimer">
+  <strong>免責・注記</strong><br>
+  本ページは個人が学習目的で作成した要約です。出典は厚生労働省「令和8年度診療報酬改定の概要【調剤】」（令和8年3月5日版、全59ページ）。<br>
+  解釈の誤りや簡略化を含む可能性があるため、<strong>算定要件・施設基準の最終確認は必ず正式な告示・通知をご参照ください</strong>。
+</div>
+
+<footer>
+  Source: 厚生労働省 保険局医療課<br>
+  本要約は2026年5月時点の公式PDFをもとに作成
+</footer>
+
+</div>
+</body>
+</html>
