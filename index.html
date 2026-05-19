@@ -247,6 +247,28 @@
     font-size: 0.88em;
   }
 
+  .detail-btn {
+    display: block;
+    background: linear-gradient(135deg, var(--primary), #1f5d3d);
+    color: #fff !important;
+    text-align: center;
+    padding: 18px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.05em;
+    margin: 24px 0;
+    box-shadow: 0 3px 8px rgba(44, 122, 81, 0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .detail-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(44, 122, 81, 0.35);
+  }
+  .detail-btn .icon { font-size: 1.3em; margin-right: 6px; vertical-align: -2px; }
+  .detail-btn .arrow { margin-left: 8px; }
+  .detail-btn .sub { display: block; font-weight: normal; font-size: 0.78em; opacity: 0.9; margin-top: 4px; }
+
   footer {
     text-align: center;
     padding: 28px 16px;
@@ -290,6 +312,11 @@
   <span class="tag tag-down">減算/引下げ</span> <span class="tag tag-del">廃止</span>
   <span class="tag tag-change">要件変更</span> のラベルを付け、<strong>具体的な薬局のケーススタディ</strong>も交えて解説しています。
 </div>
+
+<a href="detail.html" class="detail-btn">
+  <span class="icon">📖</span>もっと詳しく ― 全59ページ完全解説（詳細版）<span class="arrow">→</span>
+  <span class="sub">PDFの全ページ・全項目を「現行 vs 改定後」の色分けで対比</span>
+</a>
 
 <div class="toc">
   <strong>目次</strong>
@@ -986,6 +1013,11 @@
     <li>YouTube「厚生労働省公式チャンネル」内に解説動画あり</li>
   </ul>
 </div>
+
+<a href="detail.html" class="detail-btn">
+  <span class="icon">📖</span>全59ページの詳細版を見る<span class="arrow">→</span>
+  <span class="sub">この概要版では触れなかった細かい施設基準・経過措置まで掲載</span>
+</a>
 
 <div class="disclaimer">
   <strong>免責・注記</strong><br>

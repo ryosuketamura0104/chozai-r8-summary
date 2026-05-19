@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>令和8年度 調剤報酬改定の概要【詳細版】</title>
+<style>
+  :root {
+    --primary: #2c7a51;
+    --primary-light: #d4ecdd;
+    --accent: #e67e22;
+    --danger: #c0392b;
+    --new: #2980b9;
+    --bg: #f7faf8;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #d5e3dc;
+    --before-bg: #fdecea;
+    --before-border: #e8a8a3;
+    --after-bg: #e8f6ef;
+    --after-border: #a9d8be;
+  }
+  * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  header {
+    background: linear-gradient(135deg, #1f5d3d, #2c7a51);
+    color: #fff;
+    padding: 40px 20px 30px;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 1.7em; letter-spacing: 0.04em; line-height: 1.4; }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    margin-bottom: 12px;
+  }
+  header .sub { margin-top: 8px; font-size: 0.9em; opacity: 0.9; }
+
+  .topnav {
+    background: #fff;
+    border-bottom: 2px solid var(--primary);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+  }
+  .topnav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  .topnav a:hover { text-decoration: underline; }
+  .topnav .nav-back::before { content: "← "; }
+
+  h2 {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 14px 18px;
+    border-left: 6px solid var(--primary);
+    margin-top: 48px;
+    border-radius: 4px;
+    font-size: 1.3em;
+    line-height: 1.5;
+  }
+  h2 .pagenum {
+    font-size: 0.65em;
+    color: var(--muted);
+    margin-left: 8px;
+    font-weight: normal;
+  }
+  h3 {
+    color: var(--primary);
+    border-bottom: 2px dotted var(--border);
+    padding-bottom: 6px;
+    margin-top: 28px;
+    font-size: 1.1em;
+    line-height: 1.5;
+  }
+  h4 { color: var(--text); margin: 18px 0 8px; font-size: 1em; line-height: 1.5; }
+
+  .legend {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0 28px;
+    font-size: 0.92em;
+  }
+  .legend h4 { margin-top: 0; }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .legend-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.88em;
+  }
+  .legend-item.added   { background: #e8f4fd; border-left: 4px solid #2980b9; }
+  .legend-item.removed { background: #fdecea; border-left: 4px solid #c0392b; }
+  .legend-item.changed { background: #fff3e0; border-left: 4px solid #e67e22; }
+  .legend-item.up      { background: #e8f6ef; border-left: 4px solid #27ae60; }
+  .legend-item.down    { background: #fce4ec; border-left: 4px solid #c2185b; }
+  .legend-item.same    { background: #f0f3f5; border-left: 4px solid #95a5a6; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .summary {
+    background: #fffbea;
+    border-left: 4px solid #e6b800;
+    padding: 12px 16px;
+    margin: 12px 0 18px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95em;
+  }
+  .summary::before {
+    content: "💡 ポイント";
+    display: block;
+    font-weight: bold;
+    color: #b8860b;
+    margin-bottom: 4px;
+    font-size: 0.88em;
+  }
+
+  .diff {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin: 16px 0;
+  }
+  .diff-col {
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.92em;
+    overflow: hidden;
+  }
+  .diff-before {
+    background: var(--before-bg);
+    border: 1px solid var(--before-border);
+  }
+  .diff-after {
+    background: var(--after-bg);
+    border: 1px solid var(--after-border);
+  }
+  .diff-col h4 { margin-top: 0; font-size: 0.92em; }
+  .diff-before h4 { color: #8b3a36; }
+  .diff-after h4  { color: var(--primary); }
+  .diff-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    color: var(--primary);
+    padding: 0 4px;
+  }
+  @media (max-width: 760px) {
+    .diff { grid-template-columns: 1fr; }
+    .diff-arrow { transform: rotate(90deg); padding: 4px 0; }
+  }
+
+  .added { background: #d6eafc; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #0e5a9c; }
+  .removed { background: #fad6d2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #8b3a36; text-decoration: line-through; }
+  .changed { background: #ffe0b2; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #8b4513; }
+  .kept { color: #555; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-right: 6px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .tag-new    { background: var(--new); color: #fff; }
+  .tag-up     { background: #27ae60; color: #fff; }
+  .tag-down   { background: var(--danger); color: #fff; }
+  .tag-del    { background: #95a5a6; color: #fff; }
+  .tag-change { background: var(--accent); color: #fff; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px -4px; padding: 0 4px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 480px;
+    font-size: 0.92em;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  th { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.row-new td   { background: #e8f4fd; }
+  tr.row-del td   { background: #fdecea; color: #8b3a36; }
+  tr.row-up td    { background: #e8f6ef; }
+  tr.row-down td  { background: #fce4ec; }
+
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 5px 0; }
+
+  .note { color: var(--muted); font-size: 0.83em; line-height: 1.6; }
+  .strong { color: var(--danger); font-weight: bold; }
+  .pts { color: var(--primary); font-weight: bold; }
+
+  .toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin: 20px 0 32px;
+  }
+  .toc h3 { margin-top: 0; border-bottom: none; }
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 4px 18px;
+    list-style: none;
+    padding-left: 0;
+  }
+  .toc-list a {
+    color: var(--text);
+    text-decoration: none;
+    display: block;
+    padding: 4px 0;
+    font-size: 0.92em;
+    border-bottom: 1px dotted #eee;
+  }
+  .toc-list a:hover { color: var(--primary); }
+  .toc-list .num {
+    display: inline-block;
+    min-width: 26px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85em;
+  }
+
+  .req-list {
+    background: #fff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .req-list h4 { margin-top: 0; color: var(--primary); }
+
+  .points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .point-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.9em;
+  }
+  .point-card .num {
+    background: var(--primary);
+    color: #fff;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    font-size: 0.85em;
+    font-weight: bold;
+  }
+
+  .deadline {
+    background: #fdecea;
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 22px 0;
+    text-align: center;
+    font-weight: bold;
+    color: var(--danger);
+    line-height: 1.6;
+  }
+
+  .disclaimer {
+    background: #fffbea;
+    border: 1px solid #f5e0a3;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 24px 0;
+    font-size: 0.88em;
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.83em;
+    line-height: 1.7;
+  }
+
+  .back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-size: 1.2em;
+    opacity: 0.85;
+  }
+  .back-to-top:hover { opacity: 1; }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 14px 60px; }
+    header { padding: 28px 14px 22px; }
+    header h1 { font-size: 1.3em; }
+    h2 { font-size: 1.1em; padding: 12px 14px; margin-top: 36px; }
+    h3 { font-size: 1em; }
+    .card { padding: 16px; }
+    .diff-col { padding: 12px 14px; font-size: 0.88em; }
+    .topnav { padding: 10px 14px; font-size: 0.85em; }
+    table { font-size: 0.82em; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="index.html" class="nav-back">概要版に戻る</a>
+  <a href="#toc">目次へ</a>
+</div>
+
+<header>
+  <div class="badge">詳細版 ｜ 全59ページ完全解説</div>
+  <h1>令和8年度 調剤報酬改定の概要</h1>
+  <div class="sub">厚生労働省保険局医療課 ｜ 令和8年3月5日版</div>
+</header>
+
+<div class="container">
+
+<div class="legend">
+  <h4>📘 色分けの凡例</h4>
+  <p style="margin:4px 0; font-size:0.9em;">本ページでは「現行（改定前）」と「改定後」を左右に並べ、変更箇所を色で強調しています。</p>
+  <div class="legend-grid">
+    <div class="legend-item added">🟦 新設・追加</div>
+    <div class="legend-item removed">🟥 削除・廃止</div>
+    <div class="legend-item changed">🟧 要件変更</div>
+    <div class="legend-item up">🟩 引上げ／患者メリット</div>
+    <div class="legend-item down">🟪 引下げ／減算</div>
+    <div class="legend-item same">⬜ 据置・変更なし</div>
+  </div>
+  <p class="note" style="margin-top:10px;">テキスト内のマーカー: <span class="added">青ハイライト＝追加された文言</span>　<span class="removed">赤打消し＝削除された文言</span>　<span class="changed">橙ハイライト＝変更された文言</span></p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>📑 目次（PDFの59ページ全部に対応）</h3>
+  <ul class="toc-list">
+    <li><a href="#p2"><span class="num">P2</span> 令和8年度診療報酬改定の全体像</a></li>
+    <li><a href="#p3"><span class="num">P3</span> 令和8年度 調剤報酬改定の主なポイント</a></li>
+    <li><a href="#p4"><span class="num">P4</span> 薬局ビジョン策定後の状況</a></li>
+    <li><a href="#p5"><span class="num">P5</span> 調剤報酬の体系（改定後）</a></li>
+    <li><a href="#p6"><span class="num">P6-7</span> 改定の概要（目次）</a></li>
+    <li><a href="#p8"><span class="num">P8</span> 賃上げ・物価対応の全体像</a></li>
+    <li><a href="#p9"><span class="num">P9</span> ベースアップ評価料・物価対応料</a></li>
+    <li><a href="#p11"><span class="num">P11</span> 薬局の体制に係る評価の見直し（俯瞰）</a></li>
+    <li><a href="#p13"><span class="num">P13</span> 調剤基本料の見直し</a></li>
+    <li><a href="#p14"><span class="num">P14</span> 大規模チェーン薬局区分の見直し</a></li>
+    <li><a href="#p15"><span class="num">P15</span> 処方箋集中率の計算方法</a></li>
+    <li><a href="#p16"><span class="num">P16</span> 門前薬局等立地依存減算</a></li>
+    <li><a href="#p17"><span class="num">P17</span> 特別調剤基本料A①（へき地）</a></li>
+    <li><a href="#p18"><span class="num">P18</span> 特別調剤基本料A②（同一建物・オンライン診療）</a></li>
+    <li><a href="#p19"><span class="num">P19</span> 薬局内のオンライン診療受診施設</a></li>
+    <li><a href="#p21"><span class="num">P21</span> 後発医薬品調剤体制加算の廃止</a></li>
+    <li><a href="#p22"><span class="num">P22</span> 地域支援体制加算の再編</a></li>
+    <li><a href="#p23"><span class="num">P23</span> 新加算の施設基準</a></li>
+    <li><a href="#p24"><span class="num">P24</span> 在宅薬学総合体制加算</a></li>
+    <li><a href="#p25"><span class="num">P25</span> バイオ後続品調剤体制加算（新）</a></li>
+    <li><a href="#p26"><span class="num">P26</span> 医療DX関係の整理</a></li>
+    <li><a href="#p28"><span class="num">P28</span> 服薬指導等の業務 主な見直し</a></li>
+    <li><a href="#p30"><span class="num">P30</span> かかりつけ薬剤師指導料の廃止と再編</a></li>
+    <li><a href="#p31"><span class="num">P31</span> フォローアップ加算・訪問加算（新）</a></li>
+    <li><a href="#p32"><span class="num">P32</span> 服用薬剤調整支援料2の見直し</a></li>
+    <li><a href="#p34"><span class="num">P34</span> 吸入薬指導加算</a></li>
+    <li><a href="#p35"><span class="num">P35</span> バイオ後続品使用促進の服薬指導</a></li>
+    <li><a href="#p37"><span class="num">P37</span> 在宅訪問薬剤管理指導の見直し</a></li>
+    <li><a href="#p38"><span class="num">P38</span> 医師と薬剤師の同時訪問（新）</a></li>
+    <li><a href="#p39"><span class="num">P39</span> 複数名による訪問薬剤管理（新）</a></li>
+    <li><a href="#p41"><span class="num">P41</span> 調剤管理料の見直し</a></li>
+    <li><a href="#p42"><span class="num">P42</span> 調剤時残薬調整加算（新）</a></li>
+    <li><a href="#p43"><span class="num">P43</span> 薬学的有害事象等防止加算（新）</a></li>
+    <li><a href="#p44"><span class="num">P44</span> 重複投薬防止加算の廃止</a></li>
+    <li><a href="#p46"><span class="num">P46</span> 小児用薬剤の無菌製剤処理</a></li>
+    <li><a href="#p47"><span class="num">P47</span> オンライン薬剤管理指導の一本化</a></li>
+    <li><a href="#p48"><span class="num">P48</span> 療養担当規則等の改正</a></li>
+    <li><a href="#p49"><span class="num">P49</span> 選定療養の見直し</a></li>
+    <li><a href="#p50"><span class="num">P50</span> 経腸栄養剤の給付適正化</a></li>
+    <li><a href="#p52"><span class="num">P52</span> 施設基準の届出について</a></li>
+    <li><a href="#p53"><span class="num">P53</span> 届出の実績要件</a></li>
+    <li><a href="#p54"><span class="num">P54</span> 減算の実績要件</a></li>
+    <li><a href="#p55"><span class="num">P55-58</span> 電子申請・届出システム</a></li>
+    <li><a href="#p59"><span class="num">P59</span> 締切のお願い</a></li>
+  </ul>
+</div>
+
+<!-- ========== P2 ========== -->
+<h2 id="p2">P2. 令和8年度診療報酬改定の全体像 <span class="pagenum">(令和7年12月24日 大臣折衝事項)</span></h2>
+
+<div class="card">
+  <div class="summary">診療報酬全体は+3.09%、調剤分は+0.08%（純粋分）。賃上げ・物価対応分が大きな割合を占め、効率化分（後発品・在宅等の適正化）で▲0.15%が差し引かれた。</div>
+
+  <h3>1. 診療報酬本体 <span class="pts">+3.09%</span>（R8・R9の2年度平均）</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>項目</th><th>2年度平均</th><th>R8</th><th>R9</th><th>備考</th></tr>
+      <tr><td>うち賃上げ分</td><td class="num">+1.70%</td><td class="num">+1.23%</td><td class="num">+2.18%</td><td>R8・R9にそれぞれ3.2%（看護補助者・事務職員は5.7%）のベアを実現するための措置。改定率の0.28%分は賃上げ余力の回復・確保のための特例的な対応。</td></tr>
+      <tr><td>うち物価対応分</td><td class="num">+0.76%</td><td class="num">+0.55%</td><td class="num">+0.97%</td><td>R8以降の物価上昇への対応として+0.62%（病院+0.49%、医科診療所+0.10%、歯科診療所+0.02%、<strong>保険薬局+0.01%</strong>）。0.14%分は大学病院等への特例的対応。</td></tr>
+      <tr><td>うち食費・光熱水費分</td><td class="num">+0.09%</td><td colspan="2" class="num">―</td><td>入院食費基準額+40円/食、光熱水費+60円/日（指定難病患者等は据置）</td></tr>
+      <tr><td>うちR6改定以降の経営環境悪化を踏まえた緊急対応分</td><td class="num">+0.44%</td><td colspan="2" class="num">―</td><td>R7補正予算の効果を減じない配分。病院+0.40%、医科診療所+0.02%、歯科+0.01%、<strong>保険薬局+0.01%</strong>。</td></tr>
+      <tr class="row-del"><td>後発医薬品への置換え・在宅等の評価適正化、長期処方・リフィル処方等による効率化</td><td class="num">▲0.15%</td><td colspan="2" class="num">―</td><td>効率化分</td></tr>
+      <tr class="row-up"><td>うち上記以外の分</td><td class="num">+0.25%</td><td colspan="2" class="num">―</td><td>各科改定率：医科+0.28%、歯科+0.31%、<strong class="pts">調剤+0.08%</strong></td></tr>
+    </table>
+  </div>
+
+  <h3>2. 薬価等</h3>
+  <ul>
+    <li>薬価：<span class="strong">▲0.86%</span>（R8年4月施行）</li>
+    <li>材料価格：<span class="strong">▲0.01%</span>（R8年6月施行）</li>
+    <li>合計：<span class="strong">▲0.87%</span></li>
+  </ul>
+
+  <h3>3. 診療報酬制度関連事項</h3>
+  <ol>
+    <li>R9年度における更なる調整及びR10年度以降の経済・物価動向等への対応の検討</li>
+    <li>賃上げの実効性確保のための対応</li>
+    <li>医師偏在対策のための対応</li>
+    <li>更なる経営情報の見える化のための対応</li>
+  </ol>
+
+  <h3>4. 薬価制度関連事項</h3>
+  <ol>
+    <li>R8年度薬価制度改革及びR9年度の薬価改定の実施</li>
+    <li>費用対効果評価制度の更なる活用</li>
+  </ol>
+</div>
+
+<!-- ========== P3 ========== -->
+<h2 id="p3">P3. 令和8年度 調剤報酬改定の主なポイント</h2>
+
+<div class="card">
+  <div class="summary">3つのテーマ（①地域の医薬品供給拠点／②対人業務／③その他）の下に約20項目の見直しが並ぶ。後発医薬品調剤体制加算の廃止、かかりつけ薬剤師指導料の廃止、医療DX推進体制整備加算の廃止など「廃止」項目が多い。</div>
+
+  <h3>地域の医薬品供給拠点としての役割を発揮するための評価体系の見直し</h3>
+  <div class="points-grid">
+    <div class="point-card"><strong>「患者のための薬局ビジョン」を踏まえた調剤基本料の見直し</strong>
+      <ul>
+        <li>面分業推進のため、一部の調剤基本料について評価引下げ</li>
+        <li>小規模乱立抑制のため、都市部で処方箋受付回数が少なく集中率が高い新規開設薬局の評価引下げ</li>
+        <li>都市部の薬局過密地域で新規開設した場合の評価引下げ</li>
+        <li>調剤基本料3 ハに関して、同一グループの店舗数300以上の区分撤廃</li>
+        <li>医療モール関係薬局の評価見直し（同一建物内・敷地内の集中率計算方法変更）</li>
+        <li>同一建物内に診療所がある場合の特別調剤基本料A適用除外規定の撤廃</li>
+        <li>へき地医療対策が必要な地域の自治体運営診療所敷地内の薬局への評価見直し</li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>地域における医薬品提供体制の整備</strong>
+      <ul>
+        <li>地域支援・医薬品供給対応体制加算への改称・評価見直し</li>
+        <li>後発医薬品調剤体制加算の<span class="removed">撤廃</span></li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>薬局による在宅医療提供体制の整備促進</strong>
+      <ul>
+        <li>在宅薬学総合体制加算の要件強化・評価引上げ</li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>バイオ後続品使用促進のための体制評価</strong>
+      <ul>
+        <li>バイオ後続品調剤体制加算の<span class="added">新設</span></li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>医療DX関係</strong>
+      <ul>
+        <li>電子的調剤情報連携体制整備加算への改称、評価区分の一本化</li>
+        <li>医療情報取得加算の<span class="removed">廃止</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>安心・安全で質の高い医療の推進のための薬局・薬剤師業務の対人業務における評価の見直し</h3>
+  <div class="points-grid">
+    <div class="point-card"><strong>かかりつけ薬剤師の包括的評価から実績重視へ</strong>
+      <ul>
+        <li>かかりつけ薬剤師指導料・包括管理料の<span class="removed">廃止</span></li>
+        <li>電話等による服薬フォロー、残薬調整に係る患家訪問、服薬状況等の総合的管理 等への評価実施</li>
+        <li>関連施設基準の見直し</li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>薬局薬剤師による在宅患者訪問薬剤管理指導の促進</strong>
+      <ul>
+        <li>医師と薬剤師が同時訪問した場合の<span class="added">新設評価</span></li>
+        <li>算定間隔を「中6日以上」から「週1回」に<span class="changed">見直し</span></li>
+        <li>複数名で訪問した場合の<span class="added">新設評価</span></li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>調剤管理料の見直し</strong>
+      <ul>
+        <li>調剤管理料の日数区分の見直し</li>
+        <li>調剤管理加算の<span class="removed">廃止</span></li>
+      </ul>
+    </div>
+    <div class="point-card"><strong>その他、対人業務に関する見直し</strong>
+      <ul>
+        <li>吸入薬指導加算の対象にインフルエンザ吸入薬を<span class="added">追加</span></li>
+        <li>バイオ後続品の品質等説明を実施した場合の<span class="added">評価設定</span></li>
+        <li>残薬対策の強化を目的とした要件の見直し及び評価の引上げ（処方箋上で残薬量を勘案した減数調剤を行う旨の指示を可能とする様式の見直し）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>その他</h3>
+  <ul>
+    <li><strong>物価上昇や賃金上昇に対する対応</strong>：物価高及び賃上げに対応するための評価の新設</li>
+    <li><strong>選定療養</strong>：夜間休日における調剤の選定療養化</li>
+    <li><strong>薬剤調製料関係</strong>：無菌製剤処理加算の増点対象を15歳未満の小児に拡大</li>
+    <li><strong>調剤報酬の簡素化</strong>：在宅患者オンライン薬剤管理指導料と服薬管理指導料との一本化</li>
+    <li><strong>保険薬局及び保険薬剤師療養担当規則関係</strong>：バイオ後続品使用促進に関する記載の追加、ポイント等患者への経済上の利益提供や介護施設等からの見返り要求による患者誘因の禁止の明確化（再周知）</li>
+  </ul>
+</div>
+
+<!-- ========== P4 ========== -->
+<h2 id="p4">P4. 薬局ビジョン策定後の状況</h2>
+
+<div class="card">
+  <div class="summary">2015年策定「患者のための薬局ビジョン」から10年経過したが、処方箋集中率の高い「いわゆる門前薬局」の割合はむしろ増加。立地依存からの脱却が一向に進まないため、今回の改定で立地依存型に厳しい措置がなされた。</div>
+
+  <h3>10年の経過</h3>
+  <ul>
+    <li><strong>2015年：</strong>「患者のための薬局ビジョン」作成。<br>
+    薬局の目指すべき姿として面分業の推進を提示（<strong>2025年までにすべての薬局がかかりつけ薬局の機能を持つこと、2035年には立地も地域へ移行すること</strong>）</li>
+    <li><strong>2016年：</strong>H28診療報酬改定で「かかりつけ薬剤師指導料」<span class="added">新設</span>。診療報酬において、かかりつけ薬剤師を評価。</li>
+    <li><strong>診療報酬改定では都度、対物業務から対人業務へ切り替えてきた。</strong></li>
+    <li><strong>2025年（現在）：</strong>いわゆる門前型薬局や医療モール型薬局の設立が続出。<br>
+    薬局ビジョン策定後10年経過したが、多くの薬局は依然として<strong class="strong">立地に依存しており、このままでは地域への移行も全く進まないおそれ</strong>。</li>
+    <li><strong>目標：</strong>2035年までに、立地も地域へ。地域で暮らす患者本位の医薬分業の実現。</li>
+  </ul>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>処方箋集中率</th><th>2015年</th><th>2024年</th><th>増減</th></tr>
+      <tr><td>95%以上薬局割合</td><td class="num">14.0%</td><td class="num">17.3%</td><td class="num" style="color:var(--danger);">+3.3pt</td></tr>
+      <tr><td>85%以上薬局割合</td><td class="num">32.5%</td><td class="num">39.3%</td><td class="num" style="color:var(--danger);">+6.8pt</td></tr>
+    </table>
+  </div>
+  <p class="note">出典：H27.7.1（n=45,147）および R6.8.1（n=60,086）厚生局届出より保険局医療課作成</p>
+</div>
+
+<!-- ========== P5 ========== -->
+<h2 id="p5">P5. 調剤報酬の体系（令和8年改定後）</h2>
+
+<div class="card">
+  <div class="summary">調剤報酬の構成は「調剤技術料（調剤基本料＋薬剤調製料）」「薬学管理料」「薬剤料」「特定保険医療材料料」の4分類。今回の改定では加算の新設・廃止・組み換えが多数。</div>
+
+  <h3>改定前後の比較表</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>分類</th><th>改定前</th><th>改定後</th></tr>
+      <tr>
+        <td>調剤技術料<br>― 調剤基本料 ―<br>加算項目</td>
+        <td>
+          <ul>
+            <li>地域支援体制加算</li>
+            <li class="removed">後発医薬品調剤体制加算</li>
+            <li class="removed">医療DX推進体制整備加算</li>
+            <li>在宅薬学総合体制加算</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li><span class="added">地域支援・医薬品供給対応体制加算</span></li>
+            <li><span class="added">バイオ後続品使用体制加算</span></li>
+            <li>在宅薬学総合体制加算</li>
+            <li><span class="added">電子的調剤情報連携体制整備加算</span></li>
+            <li>減算：<span class="added">門前薬局等立地依存減算</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>調剤技術料<br>― 薬剤調製料 ―</td>
+        <td>変更なし</td>
+        <td>変更なし</td>
+      </tr>
+      <tr>
+        <td>調剤技術料<br>― 新設項目 ―</td>
+        <td>―</td>
+        <td>
+          <ul>
+            <li><span class="added">調剤ベースアップ評価料</span></li>
+            <li><span class="added">調剤物価対応料</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>薬学管理料<br>― 調剤管理料 ―<br>加算項目</td>
+        <td>
+          <ul>
+            <li class="removed">重複投薬・相互作用等防止加算</li>
+            <li class="removed">調剤管理加算 イ・ロ</li>
+            <li class="removed">医療情報取得加算 1・2</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li><span class="added">調剤時残薬調整加算</span></li>
+            <li><span class="added">薬学的有害事象等防止加算</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>薬学管理料<br>― 服薬管理指導料 ―<br>加算項目</td>
+        <td>
+          <ul>
+            <li class="removed">かかりつけ薬剤師指導料</li>
+            <li class="removed">かかりつけ薬剤師包括管理料</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li><span class="added">かかりつけ薬剤師フォローアップ加算</span></li>
+            <li><span class="added">かかりつけ薬剤師訪問加算</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>薬学管理料<br>― その他 ―</td>
+        <td>
+          <ul>
+            <li>服用薬剤調整支援料</li>
+            <li>在宅患者訪問薬剤管理指導料</li>
+            <li class="removed">在宅患者重複投薬・相互作用等防止管理料</li>
+            <li class="removed">在宅患者オンライン薬剤管理指導料</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>服用薬剤調整支援料</li>
+            <li>在宅患者訪問薬剤管理指導料</li>
+            <li><span class="added">複数名薬剤管理指導訪問料</span></li>
+            <li><span class="added">訪問薬剤管理医師同時指導料</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>薬剤料／特定保険医療材料料</td>
+        <td>変更なし</td>
+        <td>変更なし</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ========== P6-7 ========== -->
+<h2 id="p6">P6-7. 調剤報酬改定の概要（章構成）</h2>
+
+<div class="card">
+  <ol>
+    <li>物価や賃金上昇に対する対応</li>
+    <li>地域の医薬品供給拠点としての役割を発揮するための体制評価の見直し
+      <ul>
+        <li>調剤基本料の見直し</li>
+        <li>調剤基本料の加算の見直し</li>
+      </ul>
+    </li>
+    <li>質の高い医療の推進のための薬局・薬剤師業務の対人業務の評価の見直し
+      <ul>
+        <li>かかりつけ薬剤師に関する評価の見直し</li>
+        <li>服薬指導に関する評価の見直し</li>
+        <li>在宅訪問薬剤管理指導に関する評価の見直し</li>
+        <li>調剤管理料の見直し</li>
+      </ul>
+    </li>
+    <li>その他の改定事項</li>
+    <li>地方厚生局への届出と報告</li>
+  </ol>
+</div>
+
+<!-- ========== P8 ========== -->
+<h2 id="p8">P8. 賃上げ・物価対応に係る全体像</h2>
+
+<div class="card">
+  <div class="summary">調剤基本料に「ベースアップ評価料」が4点（R9で8点に倍増）、「物価対応料」が1点（R9で2点に倍増）の形で上乗せされる。R6補正予算で対応した物価上昇支援とR6改定以降の経営環境悪化対応1点は調剤基本料に包括される。</div>
+
+  <h3>基本的な考え方</h3>
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>賃上げ対応の流れ</h4>
+      <ul>
+        <li>令和7年度：調剤基本料 + 3点（R6改定時賃上げ等）</li>
+        <li>令和8年度：調剤基本料 + 賃上げ4点</li>
+        <li>令和9年度：調剤基本料 + 賃上げ 4点 + 4点（R8の倍）</li>
+      </ul>
+      <p>賃上げ余力の回復・確保のための特例的な対応を含む必要な措置を講じるとともに、医療現場での生産性向上の取組みと併せ必要な措置を講じることで、ベースアップ実現を支援。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>物価対応の流れ</h4>
+      <ul>
+        <li>令和8年度：物価対応料 1点（3月に1回）</li>
+        <li>令和9年度：物価対応料 2点に倍増</li>
+      </ul>
+      <p>R6改定以降の経営環境悪化への対応分1点は調剤基本料に包括。</p>
+    </div>
+  </div>
+
+  <h3>薬局の対象職員</h3>
+  <ul>
+    <li>令和8年度：<strong>+3.2%</strong>のベースアップ目標</li>
+    <li>令和9年度：<strong>+3.2%</strong>のベースアップ目標</li>
+    <li>事務職員は<strong>+5.7%</strong>のベースアップ目標</li>
+    <li>対象：40歳未満の薬局の勤務薬剤師＋事務職員</li>
+  </ul>
+
+  <h3>令和8年度以降の対応</h3>
+  <ul>
+    <li>令和8年度の保険薬局の経営状況等について<strong>調査を実施</strong>。</li>
+    <li>実際に支給される給与（賞与を含む）に係る賃上げ措置の実績について詳細な把握を行う。</li>
+    <li>実際の経済・物価の動向が令和8年度診療報酬改定時の見通しから大きく変動し、医療機関等の経営状況に支障が生じた場合は、令和9年度予算編成において加減算を含め更なる必要な調整（特例的な対応分を除く）を行う。</li>
+  </ul>
+</div>
+
+<!-- ========== P9 ========== -->
+<h2 id="p9">P9. 賃上げに向けた評価の見直しと物件費高騰への対応</h2>
+
+<div class="card">
+  <div class="summary">2つの新加算（ベースアップ評価料・物価対応料）の正式な施設基準と算定要件。両方ともR9年6月以降は所定点数の200/100（＝2倍）。</div>
+
+  <h3><span class="tag tag-new">新設</span>調剤ベースアップ評価料　<span class="pts">4点</span></h3>
+  <div class="card" style="margin:0;">
+    <h4>算定要件</h4>
+    <ol>
+      <li>当該保険薬局において勤務する職員の賃金の改善を図る体制につき別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局において調剤した場合には、<strong>処方箋の受付1回につき</strong>、所定点数を算定する。</li>
+      <li>令和9年6月以降においては、<strong>所定点数の100分の200</strong>に相当する点数により算定する（=8点）。</li>
+    </ol>
+    <h4>施設基準</h4>
+    <ol>
+      <li>当該保険薬局に勤務する職員がいること。</li>
+      <li>対象職員の賃金の改善を実施するにつき必要な体制が整備されていること。</li>
+    </ol>
+  </div>
+
+  <h3><span class="tag tag-new">新設</span>調剤物価対応料　<span class="pts">1点</span></h3>
+  <div class="card" style="margin:0;">
+    <h4>算定要件</h4>
+    <p>保険薬局において、処方箋を提出した患者に対して調剤した場合に、<strong>3月に1回に限り</strong>、所定点数を算定する。ただし、令和9年6月以降は、所定点数の100分の200に相当する点数により算定する（=2点）。</p>
+  </div>
+</div>
+
+<!-- ========== P11 ========== -->
+<h2 id="p11">P11. 薬局の体制に係る評価の見直し（俯瞰）</h2>
+
+<div class="card">
+  <div class="summary">「調剤基本料」と「一定の機能を有する薬局の体制の評価」の両面で見直し。新設項目4つ、廃止1つ、撤廃の規定1つ。</div>
+
+  <h3>調剤基本料の引上げ一覧</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>改定前</th><th>改定後</th><th>差分</th></tr>
+      <tr class="row-up"><td>調剤基本料1</td><td class="num">45点</td><td class="num pts">47点</td><td class="num">+2</td></tr>
+      <tr class="row-up"><td>調剤基本料2</td><td class="num">29点</td><td class="num pts">30点</td><td class="num">+1</td></tr>
+      <tr class="row-up"><td>調剤基本料3 イ</td><td class="num">24点</td><td class="num pts">25点</td><td class="num">+1</td></tr>
+      <tr class="row-up"><td>調剤基本料3 ロ</td><td class="num">19点</td><td class="num pts">20点</td><td class="num">+1</td></tr>
+      <tr class="row-up"><td>調剤基本料3 ハ</td><td class="num">35点</td><td class="num pts">37点</td><td class="num">+2</td></tr>
+      <tr><td>特別調剤基本料A</td><td class="num">5点</td><td class="num">5点</td><td class="num">±0</td></tr>
+      <tr><td>特別調剤基本料B</td><td class="num">3点</td><td class="num">3点</td><td class="num">±0</td></tr>
+    </table>
+  </div>
+  <ul>
+    <li>処方箋集中率の計算において、医療モール内の複数保険医療機関は<span class="added">1つの医療機関とみなす</span>ことに変更</li>
+    <li>同一グループの店舗数<span class="removed">300以上の区分撤廃</span></li>
+    <li>特別調剤基本料Aの同一建物内に診療所がある場合の<span class="removed">除外規定を撤廃</span>（既存薬局への遡及的な適用はしない）</li>
+  </ul>
+
+  <h3>都市部等への新規出店抑制</h3>
+  <p>令和8年6月以降に新規開設する薬局に以下を適用：</p>
+  <ul>
+    <li>都市部に立地し、小規模かつ処方箋集中率が高い場合は<strong>調剤基本料2</strong></li>
+    <li><span class="added">門前薬局等立地依存減算　▲15点</span>（都市部の門前薬局・密集地域、医療モール内薬局で処方箋集中率が高い場合）</li>
+  </ul>
+  <p class="note">都市部とは特別区・政令指定都市を指す。ただし、半径500m以内に他の保険薬局が無い地点は除く。</p>
+
+  <h3>一定の機能を有する薬局の体制の評価</h3>
+  <ul>
+    <li>後発医薬品調剤体制加算と地域支援体制加算を統合し、<strong class="added">地域支援・医薬品供給対応体制加算</strong>を新設</li>
+    <li>バイオ後続品の使用促進の観点から、<strong class="added">バイオ後続品調剤体制加算 50点</strong>（バイオ後続品調剤時）を新設</li>
+    <li>医療DX推進体制整備加算を廃止し、<strong class="added">電子的調剤情報連携体制整備加算 8点（月1回）</strong>として一本化と電子処方箋システムによる重複投薬等チェックを行う体制の評価を新設</li>
+    <li>在宅訪問を十分に行うための体制を整備する薬局を、実績に基づき評価
+      <ul>
+        <li>在宅薬学総合体制加算1：<span class="removed">15点</span> → <span class="added">30点</span></li>
+        <li>在宅薬学総合体制加算2 <strong>個人宅</strong>：<span class="removed">50点</span> → <span class="added">100点</span></li>
+        <li>在宅薬学総合体制加算2 <strong>施設</strong>：<span class="num">50点</span> → <span class="num">50点（据置）</span></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<!-- ========== P13 ========== -->
+<h2 id="p13">P13. 調剤基本料の見直し</h2>
+
+<div class="card">
+  <div class="summary">薬局ビジョンを踏まえて調剤基本料を見直すと共に、都市部の門前薬局や医療モール内薬局で処方箋集中率が85%超の新規開設薬局に減算（▲15点）を新設。面分業推進の観点から調剤基本料1と3-③を相対的に厚く引上げ。</div>
+
+  <h3>区分別の判定基準</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>処方箋受付回数等及び処方箋集中率</th><th>点数</th></tr>
+      <tr><td>調剤基本料1</td><td>調剤基本料2・3、特別調剤基本料以外</td><td class="num pts">47点</td></tr>
+      <tr><td rowspan="4">調剤基本料2</td>
+          <td>① <span class="changed">都市部</span>において、処方箋受付回数が600回超1,800回以下かつ処方箋集中率が85%超</td>
+          <td class="num pts" rowspan="4">30点</td></tr>
+      <tr><td>② 処方箋受付回数が<span class="changed">1,800回超</span>かつ処方箋集中率が85%超</td></tr>
+      <tr><td>③ 処方箋受付枚数が4,000回超かつ上位3医療機関の処方箋集中率合計70%超</td></tr>
+      <tr><td>④ 特定の医療機関からの処方箋受付枚数が4,000回超</td></tr>
+      <tr><td>調剤基本料3 イ</td><td>同一グループで処方箋受付回数が<span class="changed">月3万5千回超〜40万回以下かつ集中率85%超</span></td><td class="num pts">25点</td></tr>
+      <tr><td>調剤基本料3 ロ</td><td>同一グループで処方箋受付回数が月40万回超かつ集中率85%超</td><td class="num pts">20点</td></tr>
+      <tr><td>調剤基本料3 ハ</td><td>同一グループで処方箋受付回数が月40万回超かつ集中率85%以下</td><td class="num pts">37点</td></tr>
+      <tr><td>特別調剤基本料A</td><td>いわゆる同一敷地内薬局</td><td class="num">5点</td></tr>
+      <tr><td>特別調剤基本料B</td><td>調剤基本料の届出がない薬局</td><td class="num">3点</td></tr>
+    </table>
+  </div>
+  <p class="note">注：都市部とは、<strong>特別区・政令指定都市の地域</strong>を指す。ただし、半径500m以内に他の保険薬局が無い地点は除く。</p>
+  <p class="note">注：当面の間、既存の薬局（令和8年5月31日までに開設し、改定後も継続して処方箋受付回数1,800回以下の薬局に限る。）には適用しない（=新規開設薬局のみ対象）。</p>
+  <p class="note">注：<strong>医療モール内（医療ビレッジ内も含む）の複数の医療機関については、1つの医療機関とみなして処方箋集中率を計算する</strong>。</p>
+  <p class="note">注：令和8年度の調剤報酬の改定にて、「<span class="removed">同一グループの保険薬局の数が300以上</span>」の基準は廃止した。</p>
+</div>
+
+<!-- ========== P14 ========== -->
+<h2 id="p14">P14. 調剤基本料における大規模チェーン薬局区分の見直し</h2>
+
+<div class="card">
+  <div class="summary">「同一グループの薬局店舗数が300以上であること」という規定を削除。これにより、店舗数ではなく処方箋回数で判定する形に統一された。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行（改定前）</h4>
+      <p><strong>調剤基本料3 ロの施設基準（4）</strong></p>
+      <p>同一グループの保険薬局における処方箋の受付回数の合計が一月に四十万回を超える<span class="removed">又は同一グループの保険薬局の数が三百以上の</span>グループに属する保険薬局のうち、次のいずれかに該当する保険薬局であること。</p>
+      <p><strong>調剤基本料3 ハの施設基準（5）</strong></p>
+      <p>同一グループの保険薬局における処方箋の受付回数の合計が一月に四十万回を超える<span class="removed">又は同一グループの保険薬局の数が三百以上の</span>グループに属する保険薬局のうち、特定の保険医療機関に係る処方箋による調剤の割合が八割五分以下であること。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>調剤基本料3 ロの施設基準（4）</strong></p>
+      <p>同一グループの保険薬局における処方箋の受付回数の合計が一月に四十万回を超えるグループに属する保険薬局のうち、次のいずれかに該当する保険薬局であること。</p>
+      <p><strong>調剤基本料3 ハの施設基準（5）</strong></p>
+      <p>同一グループの保険薬局における処方箋の受付回数の合計が一月に四十万回を超えるグループに属する保険薬局のうち、特定の保険医療機関に係る処方箋による調剤の割合が八割五分以下であること。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P15 ========== -->
+<h2 id="p15">P15. 処方箋集中率の計算方法の見直し</h2>
+
+<div class="card">
+  <div class="summary">処方箋集中率の計算時、医療モール内・医療ビレッジ内の複数の医療機関は1つの医療機関とみなす。介護施設等に入居する患者の処方箋は集中率の計算から除外する。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行（改定前）</h4>
+      <p><strong>調剤基本料2 [施設基準（通知）]</strong></p>
+      <p>（3）処方箋集中率は、特定の保険医療機関に係る処方箋の受付回数（同一保険医療機関から、歯科と歯科以外の処方箋を受け付けた場合は、それらを合計した回数とする。）を、当該期間に受け付けた全ての処方箋の受付回数で除して得た値とする。ただし、処方箋集中率を算出する際に、情報通信機器を用いた服薬指導を行った場合の処方箋の受付回数は、特定の保険医療機関に係る処方箋の受付回数及び同一期間内に受け付けた全ての処方箋の受付回数に含めない。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>調剤基本料2 [施設基準]</strong></p>
+      <p>（3）処方箋集中率は、特定の保険医療機関に係る処方箋の受付回数を、当該期間に受け付けた全ての処方箋の受付回数で除して得た値とする。<span class="added">ただし、一つの建物内又は一つの敷地内に複数の保険医療機関がある場合においては、当該複数の保険医療機関に係る処方箋の受付回数を全て合算し、特定の保険医療機関に係る処方箋の受付回数と見なして、処方箋集中率を算出する。</span></p>
+      <p>（4）（3）の計算に当たり、次のいずれかに該当する処方箋は、特定の保険医療機関に係る処方箋の受付回数及び当該期間に受け付けた全ての処方箋の受付回数のいずれからも<span class="added">除く</span>。<br>
+      ア〜ウ 略<br>
+      <span class="added">エ 介護老人福祉施設、介護老人保健施設若しくは介護医療院、高齢者の居住の安定確保に関する法律で定めるサービス付き高齢者向け住宅又は老人福祉法で定める有料老人ホーム、養護老人ホーム、軽費老人ホーム若しくは認知症高齢者グループホームに入居する患者に係る処方箋（ただし、単一建物診療患者又は単一建物居住者が1人の場合の処方箋は除く。）</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P16 ========== -->
+<h2 id="p16">P16. 門前薬局等立地に依存する薬局に対する評価の見直し</h2>
+
+<div class="card">
+  <div class="summary">新規開設薬局で、既に多数の薬局が所在する地域や医療モール内に立地し、特定の医療機関からの処方箋集中率が高い場合は減算（▲15点）。経過措置あり。</div>
+
+  <h3><span class="tag tag-new">新設</span>門前薬局等立地依存減算　<span class="strong">▲15点</span></h3>
+  <h4>算定要件</h4>
+  <p>別に厚生労働大臣が定める薬局において調剤をした場合には、門前薬局等立地依存減算として、調剤基本料から15点を減算する。</p>
+
+  <h4>施設基準</h4>
+  <p>次のいずれかに該当する保険薬局（特別調剤基本料Aを算定しているものを除く。）であること。</p>
+
+  <div class="card" style="background:#fef8f8; border:1px solid #f0b4ae;">
+    <strong>（1）次の3つ全てに該当する保険薬局</strong>
+    <ol>
+      <li>都市部に所在し、かつ、水平距離500m以内に他の保険薬局があること</li>
+      <li>特定の保険医療機関に係る処方箋による調剤の割合が<strong>85%を超えること</strong></li>
+      <li>次のいずれかに該当すること
+        <ol style="list-style: lower-alpha;">
+          <li>200床以上の保険医療機関の敷地境界線からの水平距離が100m以内の区域内に所在し、当該区域内及び当該保険医療機関の敷地内に他の保険薬局が<strong>2以上所在</strong>する</li>
+          <li>当該保険薬局の周囲50mの区域内に、他の保険薬局が<strong>2以上所在</strong>する</li>
+          <li>当該保険薬局の周囲50mの区域内に所在する他の保険薬局が上記bに該当する</li>
+        </ol>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card" style="background:#fef8f8; border:1px solid #f0b4ae;">
+    <strong>（2）次の2つ全てに該当する保険薬局</strong>
+    <ol>
+      <li>特定の保険医療機関に係る処方箋による調剤の割合が<strong>85%を超えること</strong></li>
+      <li>保険医療機関と同一の敷地内又は<strong>建物内に所在</strong>すること</li>
+    </ol>
+  </div>
+
+  <h4>経過措置</h4>
+  <p class="note">令和8年5月31日において現に保険指定を受けている薬局については、当面、門前薬局等立地依存減算の施設基準に該当しないものとする。</p>
+</div>
+
+<!-- ========== P17 ========== -->
+<h2 id="p17">P17. 特別調剤基本料Aの見直し①（へき地等の敷地内薬局）</h2>
+
+<div class="card">
+  <div class="summary">へき地等で地方公共団体の所有する土地に所在する診療所の敷地内薬局である場合でも、周囲に他の保険薬局がない等の場合は調剤基本料1を算定可とする。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行（改定前）</h4>
+      <p><strong>調剤基本料 [施設基準]</strong></p>
+      <p>調剤基本料の注1ただし書に規定する施設基準</p>
+      <p>二（1）基本診療料の施設基準等別表第六の二に規定する地域に所在すること。</p>
+      <p>（2）当該保険薬局が所在する特定の区域内における保険医療機関（歯科医療のみを担当するものを除く。）について、許可病床数が200床未満であり、その数が10以下であること。ただし、当該保険薬局において、特定の保険医療機関に係る処方箋による調剤の割合が7割を超える場合については、当該保険医療機関は、当該特定の区域内に所在するものとみなす。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>調剤基本料 [施設基準]</strong></p>
+      <p>調剤基本料の注1ただし書に規定する施設基準</p>
+      <p>二　次のいずれかに該当する保険薬局であること。</p>
+      <p><strong>（1）次のいずれにも該当する保険薬局であること。</strong></p>
+      <ul style="font-size:0.9em;">
+        <li>イ 基本診療料の施設基準等別表第六の二に規定する地域に所在すること。</li>
+        <li>ロ 当該保険薬局が所在する特定の区域内における保険医療機関について、許可病床数が200床未満であり、その数が10以下であること。ただし、当該保険薬局において、特定の保険医療機関に係る処方箋による調剤の割合が7割を超える場合については、当該保険医療機関は、当該特定の区域内に所在するものとみなす。</li>
+        <li><span class="added">ハ 処方箋受付回数が一月に2,500回を超えないこと。</span></li>
+      </ul>
+      <p><strong><span class="added">（2）次のいずれにも該当する保険薬局であること。</span></strong></p>
+      <ul style="font-size:0.9em;">
+        <li><span class="added">イ 当該保険薬局が地方公共団体の所有する土地に所在する保険医療機関（診療所に限る。）又は地方公共団体の開設する保険医療機関と同一の土地又は建物に所在すること。</span></li>
+        <li><span class="added">ロ イに規定する保険医療機関がへき地の医療の提供のために必要な診療所として都道府県知事に認められたものであること。</span></li>
+        <li><span class="added">ハ 当該保険薬局から水平距離4Km以内に他の保険薬局がないこと。</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P18 ========== -->
+<h2 id="p18">P18. 特別調剤基本料Aの見直し②（医薬分業の観点からの敷地内薬局の適正化）</h2>
+
+<div class="card">
+  <div class="summary">同一建物内に診療所がある場合の除外規定を削除し、同一敷地内にオンライン診療受診施設を設置する場合に特別調剤基本料Aを算定する旨の規定を新設。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>[特別調剤基本料Aの施設基準]</strong></p>
+      <p>医療機関と不動産取引等その他の特別な関係を有している薬局（<span class="removed">当該薬局の所在する建物内に医療機関（診療所に限る。）が所在している場合を除く。</span>）であって、当該医療機関に係る処方箋による調剤の割合が五割を超えること。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>[特別調剤基本料Aの施設基準]</strong></p>
+      <p>次のいずれかの要件を満たす保険薬局であること。</p>
+      <p><strong>イ</strong>　医療機関と不動産取引等その他の特別な関係を有している保険薬局であって、当該医療機関に係る処方箋による調剤の割合が五割を超えること。</p>
+      <p><strong>ロ</strong>　<span class="added">同一敷地内においてオンライン診療受診施設を設置していること。</span>ただし、療担規則及び薬担規則並びに療担基準に基づき厚生労働大臣が定める掲示事項等（平成十八年三月六日厚生労働省告示第百七号）第十二条の二に定める要件に該当する場合※を除く。</p>
+      <p class="note">※ 薬局が医療計画における無医地区又は準無医地区に所在する場合</p>
+    </div>
+  </div>
+
+  <h4>経過措置</h4>
+  <p class="note">令和8年3月4日において保険薬局の所在する建物内に保険医療機関（診療所に限る。以下この号において「当該保険医療機関」という。）が現に所在していた場合であって、同年3月5日以降、新たに他の保険医療機関と不動産取引等その他の特別な関係を有しない場合かつ当該保険医療機関が所在し続ける場合に限り、当該保険薬局については、当面、第十五の一の(6)のイに該当しないものとみなす。</p>
+</div>
+
+<!-- ========== P19 ========== -->
+<h2 id="p19">P19. 保険薬局内のオンライン診療受診施設の開設</h2>
+
+<div class="card">
+  <div class="summary">医療法改正によりオンライン診療受診施設という新たな施設類型が生まれた。薬局内に設置する場合、独立性・特定の保険薬局への誘導・経済上の利益の提供による誘引の3つの観点から整理が必要。</div>
+
+  <h3>論点</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>論点</th><th>現行の取り扱い</th><th>薬局内に開設する場合の課題</th></tr>
+      <tr>
+        <td>① 独立性</td>
+        <td>薬担規則では、健康保険事業の健全な運営の確保の観点から、保険薬局は保険医療機関と一体的な構造・経営が禁止されている。</td>
+        <td>保険薬局内で患者が保険医療機関による診療を受ける状況となることについて、独立性の観点から、あり方を整理する必要があるのではないか。</td>
+      </tr>
+      <tr>
+        <td>② 特定の保険薬局への誘導</td>
+        <td>療担規則では保険医療機関が特定の保険薬局へ誘導することが禁止されている。薬担規則では保険薬局が当該薬局への誘導の対償として、保険医療機関又は保険医に対し金品その他の財産上の利益を供与することが禁止されている。</td>
+        <td>薬局内で患者が受けたオンライン診療にて発行された処方箋は、概ね当該薬局で調剤されると想定される。保険薬局でのオンライン診療受診施設は、当該薬局で調剤を受けるよう誘導する効果を生むことを踏まえ、あり方を整理する必要があるのではないか。</td>
+      </tr>
+      <tr>
+        <td>③ 経済上の利益の提供による誘引</td>
+        <td>薬担規則では、事業者又はその従業員に対し、患者を紹介する対価として金品その他経済上の利益を提供することにより、当該患者が自己の保険薬局において調剤を受けるように誘引することが禁止されている。</td>
+        <td>保険薬局が、自らオンライン診療受診施設を開設しない場合でも、オンライン診療受診施設を運営する事業者に場所を提供する場合、事業者に経済上の利益を提供し患者が自己の保険薬局にて調剤を受けるよう誘因する効果を生じることを踏まえ、あり方を整理する必要があるのではないか。</td>
+      </tr>
+    </table>
+  </div>
+  <p class="note">注：医療法上は、オンライン診療受診施設の設置場所の制限はなく、保険薬局内にオンライン診療受診施設を設置することも可能。<br>
+  ※ 保険薬局及び保険薬剤師療養担当規則（昭和32年厚生省令第16号）<br>
+  ※※ 保険医療機関及び保険医療養担当規則（昭和32年厚生省令第15号）</p>
+</div>
+
+<!-- ========== P21 ========== -->
+<h2 id="p21">P21. 後発医薬品調剤体制加算の見直し（廃止）</h2>
+
+<div class="card">
+  <div class="summary">後発医薬品の使用が定着しつつある一方、医薬品の供給不安により追加的な業務が生じている状況を踏まえ、医薬品の安定供給に資する体制について新たな評価を新設。後発医薬品調剤体制加算は廃止。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【後発医薬品調剤体制加算】</strong></p>
+      <ul>
+        <li>後発医薬品調剤体制加算1（80%以上）<span class="num">21点</span></li>
+        <li>後発医薬品調剤体制加算2（85%以上）<span class="num">28点</span></li>
+        <li>後発医薬品調剤体制加算3（90%以上）<span class="num">30点</span></li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【後発医薬品調剤体制加算】<span class="removed">削除</span></strong></p>
+      <p>後発医薬品の使用割合については、地域支援・医薬品供給対応体制加算の基礎要件とする。</p>
+    </div>
+  </div>
+
+  <h3><span class="tag tag-new">新設</span>地域支援・医薬品供給対応体制加算1　<span class="pts">27点</span></h3>
+  <h4>算定要件</h4>
+  <p>別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局において調剤した場合には、地域支援・医薬品供給対応体制加算として、27点を所定点数に加算する。</p>
+
+  <h4>施設基準（1）</h4>
+  <ul>
+    <li>イ：地域における<strong>医薬品の安定供給を確保</strong>するために必要な体制を有していること。</li>
+    <li>ロ：当該保険薬局において調剤した後発医薬品のある先発医薬品及び後発医薬品を合算した規格単位数量に占める後発医薬品の規格単位数量の割合が<strong>85%以上</strong>であること。</li>
+  </ul>
+
+  <h4>イの具体的内容（8項目）</h4>
+  <ol>
+    <li>医薬品の安定供給に向けた計画的な調達や在庫管理を行うこと。</li>
+    <li>他の保険薬局に医薬品を分譲した実績（同一グループは含めない）があること。</li>
+    <li>医薬品供給不安等により、迅速な医薬品入手が困難な場合は、入手可能な保険薬局を探し、在庫を確認の上、患者を紹介や、処方医に処方変更の可否を照会する等適切な対応をすること。</li>
+    <li>重要供給確保医薬品のうち内用薬及び外用薬であるものは1ヶ月程度の備蓄をするよう努めること。</li>
+    <li>原則として、単品単価交渉の実施をしていること。</li>
+    <li>卸売販売業者への頻回配送・休日夜間配送・急配に係る過度な依頼を慎むこと。</li>
+    <li>温度管理を要する医薬品や在庫調整を目的とした卸売販売業者への医薬品の返品は慎むこと。</li>
+    <li>地域の保険医療機関や保険薬局、医療関係団体と連携し、取り扱う医薬品の品目についての情報共有や、事前の取り決めを行っておくことが望ましい。</li>
+  </ol>
+</div>
+
+<!-- ========== P22 ========== -->
+<h2 id="p22">P22. 地域支援体制加算の見直し（再編）</h2>
+
+<div class="card">
+  <div class="summary">地域支援体制加算1〜4を再編し、地域支援・医薬品供給対応体制加算1〜5の5区分に整理。点数は大幅引き上げ（旧加算1の32点→新加算2の59点等）。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【調剤基本料1の薬局】</strong></p>
+      <ul>
+        <li>地域支援体制加算1：<span class="num">32点</span></li>
+        <li>地域支援体制加算2：<span class="num">40点</span></li>
+      </ul>
+      <p><strong>【調剤基本料1以外の薬局】</strong></p>
+      <ul>
+        <li>地域支援体制加算3：<span class="num">10点</span></li>
+        <li>地域支援体制加算4：<span class="num">32点</span></li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <ul>
+        <li><span class="added">地域支援・医薬品供給対応体制加算1：<span class="num">27点</span></span>（全薬局共通の基本要件）</li>
+      </ul>
+      <p><strong>【調剤基本料1の薬局】</strong></p>
+      <ul>
+        <li>地域支援・医薬品供給対応体制加算2：<span class="num pts">59点</span></li>
+        <li>地域支援・医薬品供給対応体制加算3：<span class="num pts">67点</span></li>
+      </ul>
+      <p><strong>【調剤基本料1以外の薬局】</strong></p>
+      <ul>
+        <li>地域支援・医薬品供給対応体制加算4：<span class="num pts">37点</span></li>
+        <li>地域支援・医薬品供給対応体制加算5：<span class="num pts">59点</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>新設の加算と算定要件のマトリックス</h3>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>既存の地域支援体制加算1〜4の要件<br>（地域医療への貢献に対する要件）</th>
+        <th>地域支援・医薬品供給対応体制加算1の要件<br>（医薬品の安定供給に資する要件）</th>
+        <th>新規の加算</th>
+      </tr>
+      <tr><td>―</td><td>○</td><td><strong>加算1：27点</strong></td></tr>
+      <tr><td>地域支援体制加算1（○）</td><td>○</td><td><strong>加算2：59点</strong></td></tr>
+      <tr><td>地域支援体制加算2（○）</td><td>○</td><td><strong>加算3：67点</strong></td></tr>
+      <tr><td>地域支援体制加算3（○）</td><td>○</td><td><strong>加算4：37点</strong></td></tr>
+      <tr><td>地域支援体制加算4（○）</td><td>○</td><td><strong>加算5：59点</strong></td></tr>
+    </table>
+  </div>
+
+  <h4>経過措置</h4>
+  <p class="note">令和8年3月31日において現に後発医薬品調剤体制加算1、2又は3に係る届出を行っている保険薬局については、令和9年5月31日までの間に限り、第十五の四の(1)のロに該当するものとみなす（=後発品割合85%以上の要件を満たすとみなされる）。</p>
+</div>
+
+<!-- ========== P23 ========== -->
+<h2 id="p23">P23. 地域支援・医薬品供給対応体制加算の施設基準（詳細）</h2>
+
+<div class="card">
+  <div class="summary">11項目の体制要件と、9項目の地域医療貢献実績要件。基本料1の薬局は加算2なら実績3つ以上（④を含む）／加算3なら9項目中7つ以上。</div>
+
+  <h3>体制要件（11項目）</h3>
+  <ol>
+    <li>地域医療に貢献する体制を有することを示す実績（下記の要件）</li>
+    <li>地域における医薬品等の供給拠点としての対応
+      <ul>
+        <li>イ 十分な数の医薬品の備蓄、周知（医療用医薬品1200品目）</li>
+        <li>ロ 薬局間連携による医薬品の融通等</li>
+        <li>ハ 医療材料及び衛生材料を供給できる体制</li>
+        <li>ニ 麻薬小売業者の免許</li>
+        <li>ホ 取り扱う医薬品に係る情報提供体制</li>
+        <li><span class="added">ヘ 調剤室の面積が16平方メートル以上確保されていること（令和8年6月以降に開設・改築・増築する場合のみ適用）</span></li>
+      </ul>
+    </li>
+    <li>休日・夜間を含む薬局における調剤・相談応需体制
+      <ul>
+        <li>イ 一定時間以上の開局</li>
+        <li>ロ 休日・夜間の開局時間外の調剤・在宅業務に対応できる体制</li>
+        <li>ハ 当該薬局を利用する患者からの相談応需体制</li>
+        <li>ニ 夜間・休日の調剤、在宅対応体制（地域の輪番体制含む）の周知</li>
+      </ul>
+    </li>
+    <li>在宅医療を行うための関係者との連携体制の対応
+      <ul>
+        <li>イ 診療所又は病院及び訪問看護ステーションと円滑な連携</li>
+        <li>ロ 保険医療・福祉サービス担当者との連携体制</li>
+        <li>ハ 在宅薬剤管理の実績 24回以上</li>
+        <li>ニ 在宅に係る研修の実施</li>
+      </ul>
+    </li>
+    <li>医療安全に関する取組の実施
+      <ul>
+        <li>ア プレアボイド事例の把握・収集</li>
+        <li>イ 医療安全に資する取組実績の報告</li>
+        <li>ウ 副作用報告に係る手順書を作成</li>
+      </ul>
+    </li>
+    <li>かかりつけ薬剤師が服薬管理指導を行う旨の届出</li>
+    <li>患者毎に服薬指導の実施、薬剤服用歴の作成</li>
+    <li>管理薬剤師要件（薬局経験5年以上、常勤、当該薬局に在籍1年以上）</li>
+    <li>研修計画の作成、学会発表などの推奨</li>
+    <li>患者のプライバシーに配慮、椅子に座った状態での服薬指導</li>
+    <li>地域医療に関連する実施
+      <ul>
+        <li>ア 一般用医薬品及び要指導医薬品等（基本的な48薬効群）の販売</li>
+        <li>イ 健康相談、生活習慣に係る相談の実施</li>
+        <li>ウ <span class="added">緊急避妊薬の調剤又は販売を含む女性の健康に係る対応</span></li>
+        <li>エ 当該保険薬局の敷地内における禁煙の取扱い</li>
+        <li>オ たばこの販売禁止（併設する医薬品店舗販売業の店舗を含む）</li>
+        <li><span class="added">カ セルフメディケーション関連機器の設置（少なくとも3つ）</span><br>
+          ① 体重計　② 体温計　③ 血圧測定器　④ 体組成計（体脂肪率、BMI等を含むもの）<br>
+          ⑤ 血中酸素飽和度測定器（パルスオキシメータ）　⑥ 握力計　⑦ 骨密度測定器</li>
+        <li><span class="added">キ 薬事未承認の研究用試薬・検査サービスを提供していないこと</span></li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>地域医療に貢献する体制を有することを示す実績（9項目）</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>要件</th><th>基本料1</th><th>基本料1以外</th></tr>
+      <tr><td>① 夜間・休日等の対応実績</td><td class="num">40回以上</td><td class="num">400回以上</td></tr>
+      <tr><td>② 麻薬の調剤実績</td><td class="num">1回以上</td><td class="num">10回以上</td></tr>
+      <tr><td>③ 調剤時残薬調整加算及び薬学的有害事象等防止加算の算定実績</td><td class="num">20回以上</td><td class="num">40回以上</td></tr>
+      <tr><td>④ 服薬管理指導料1のイ及び2のイ（かかりつけ薬剤師）の算定実績</td><td class="num">20回以上</td><td class="num">40回以上</td></tr>
+      <tr><td>⑤ 外来服薬支援料1の実績</td><td class="num">1回以上</td><td class="num">12回以上</td></tr>
+      <tr><td>⑥ 単一建物診療患者が1人の在宅薬剤の実績</td><td class="num">24回以上</td><td class="num">24回以上</td></tr>
+      <tr><td>⑦ 服薬情報等提供料に相当する実績</td><td class="num">30回以上</td><td class="num">60回以上</td></tr>
+      <tr><td>⑧ 小児特定加算の算定実績</td><td class="num">1回以上</td><td class="num">1回以上</td></tr>
+      <tr><td>⑨ 薬剤師認定制度認証機構が認証している研修認定制度等の研修認定を取得した保険薬剤師が地域の多職種と連携する会議への出席</td><td class="num">1回以上</td><td class="num">5回以上</td></tr>
+    </table>
+  </div>
+  <p class="note">①〜⑧は処方箋1万枚当たりの年間回数、⑨は薬局当たりの年間回数</p>
+
+  <div class="req-list">
+    <h4>基本料1の薬局</h4>
+    <ul>
+      <li>地域支援・医薬品供給対応体制加算2（59点）：④を含む3つ以上</li>
+      <li>地域支援・医薬品供給対応体制加算3（67点）：①〜⑨のうち7つ以上</li>
+    </ul>
+    <h4>基本料1以外の薬局</h4>
+    <ul>
+      <li>地域支援・医薬品供給対応体制加算4（37点）：④、⑥を含む3つ以上</li>
+      <li>地域支援・医薬品供給対応体制加算5（59点）：①〜⑨のうち7つ以上</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== P24 ========== -->
+<h2 id="p24">P24. 在宅薬学総合体制加算について</h2>
+
+<div class="card">
+  <div class="summary">在宅薬学総合体制加算の要件を見直し、加算2について個人宅と施設で評価を区分。個人宅への評価100点を新設。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <ul>
+        <li>在宅薬学総合体制加算1：<span class="num">15点</span></li>
+        <li>在宅薬学総合体制加算2：<span class="num">50点</span></li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <ul>
+        <li>在宅薬学総合体制加算1：<span class="num pts">30点</span></li>
+        <li>在宅薬学総合体制加算2
+          <ul>
+            <li><span class="added">イ 単一建物診療患者又は単一建物居住者が1人の場合：<span class="num pts">100点</span>（個人宅）</span></li>
+            <li>ロ イ以外の場合：<span class="num pts">50点</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>算定要件</h3>
+  <p>在宅薬学総合体制加算は、在宅患者に対する薬学的管理及び指導を行うにつき必要な体制を評価するものであり、<strong>在宅患者訪問薬剤管理指導料、在宅患者緊急訪問薬剤管理指導料若しくは在宅患者緊急時等共同指導料</strong>又は<strong>介護保険における居宅療養管理指導費若しくは介護予防居宅療養管理指導費</strong>を算定している患者等が提出する処方箋を受け付けて調剤を行った場合に算定できる。</p>
+  <p>在宅薬学総合体制加算2については、十分な実績を有する薬局とする。</p>
+
+  <h3>在宅薬学総合体制加算1 施設基準</h3>
+  <ol>
+    <li>在宅患者訪問薬剤管理指導を行う旨の届出</li>
+    <li>訪問薬剤管理指導の実績 <strong>48回以上／年</strong></li>
+    <li>開局時間外における在宅業務対応（在宅協力薬局との連携含む）</li>
+    <li>在宅業務実施体制に係る地域への周知</li>
+    <li>在宅業務に関する研修（認知症・緩和医療・ターミナルケア）及び学会等への参加</li>
+    <li>医療材料及び衛生材料の供給体制</li>
+    <li>麻薬小売業者の免許の取得</li>
+    <li><span class="added">服薬管理指導料の「注1」に規定する服薬管理指導を行う旨の届出</span></li>
+  </ol>
+
+  <h3>在宅薬学総合体制加算2 施設基準</h3>
+  <ol>
+    <li>加算1の施設基準を全て満たすこと</li>
+    <li>ア又はイのいずれかを満たすこと
+      <div class="table-wrap">
+        <table>
+          <tr><th></th><th>個人宅の訪問薬剤指導実績</th><th>訪問薬剤指導の実績のうち、個人宅の占める割合</th></tr>
+          <tr><td>ア</td><td class="num">240回以上</td><td class="num">2割以上</td></tr>
+          <tr><td>イ</td><td class="num">480回以上</td><td class="num">1割以上</td></tr>
+        </table>
+      </div>
+    </li>
+    <li>ア、イ又はウの要件への適合
+      <ul>
+        <li>ア 訪問時の医療用麻薬に関する指導実績 10回以上／年</li>
+        <li>イ 無菌製剤処理加算の算定実績 1回以上／年</li>
+        <li>ウ 小児在宅患者に対する体制（在宅訪問薬剤管理指導料等に係る小児特定加算及び乳幼児加算の算定回数の合計 6回以上／年）</li>
+      </ul>
+    </li>
+    <li>常勤換算で3名以上の保険薬剤師が勤務しており、開局時間中は原則2名以上の薬剤師が常勤</li>
+    <li>高度管理医療機器販売業の許可</li>
+  </ol>
+</div>
+
+<!-- ========== P25 ========== -->
+<h2 id="p25">P25. バイオ後続品調剤体制加算について</h2>
+
+<div class="card">
+  <div class="summary">バイオ後続品使用促進の観点から、バイオ後続品調剤体制を整備している薬局の体制を評価する新加算（50点）。特別調剤基本料Aを算定する薬局では100分の10（5点）に減額。</div>
+
+  <h3><span class="tag tag-new">新設</span>バイオ後続品調剤体制加算　<span class="pts">50点</span></h3>
+  <h4>主な算定要件</h4>
+  <p>別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局（注2に規定する別に厚生労働大臣が定める保険薬局を除く。）においてバイオ後続品（インスリン製剤を除く。）を調剤した場合には、バイオ後続品調剤体制加算として<strong>50点</strong>（<span class="changed">特別調剤基本料Aを算定する保険薬局において調剤した場合には、100分の10に相当する点数</span>=5点）を所定点数に加算する。</p>
+
+  <h4>施設基準</h4>
+  <p>バイオ医薬品の適切な保管及び患者への適切な説明が可能であり、バイオ後続品の調剤を行うにつき必要な体制が整備されていること。</p>
+
+  <h4>施設基準（通知）</h4>
+  <ol>
+    <li>当該保険薬局において調剤したバイオ後続品のあるバイオ医薬品の規格単位数量及びバイオ後続品の規格単位数量について、成分ごとに合算し、これに占めるバイオ後続品の規格単位数量の割合が<strong>80%以上となる成分の数</strong>が、当該保険薬局において調剤実績のあるバイオ医薬品の<strong>成分数の60%以上</strong>であることが望ましい。</li>
+    <li>バイオ後続品の調剤を積極的に行っている旨を当該保険薬局の<strong>内側及び外側の見えやすい場所</strong>に掲示すること。</li>
+  </ol>
+</div>
+
+<!-- ========== P26 ========== -->
+<h2 id="p26">P26. 医療DX推進体制整備加算等の見直し</h2>
+
+<div class="card">
+  <div class="summary">医療情報取得加算（1点／年1回）を廃止し、医療DX推進体制整備加算（10/8/6点）を電子的調剤情報連携体制整備加算（8点／月1回）に一本化。マイナ保険証利用率30%以上が要件。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>[医療情報取得加算]</strong></p>
+      <p>注6　調剤に係る十分な情報を取得する体制として別に厚生労働大臣が定める施設基準を満たす保険薬局において調剤を行った場合は、医療情報取得加算として、<strong>1年に1回に限り1点</strong>を所定点数に加算する。</p>
+
+      <p><strong>[医療DX推進体制整備加算]</strong></p>
+      <p>注13　医療DX推進に係る体制として別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局において調剤を行った場合は、医療DX推進体制整備加算として、月1回に限り、当該基準に係る区分に従い、次に掲げる点数をそれぞれ所定点数に加算する。</p>
+      <ul>
+        <li>イ 医療DX推進体制整備加算1：<span class="num">10点</span></li>
+        <li>ロ 医療DX推進体制整備加算2：<span class="num">8点</span></li>
+        <li>ハ 医療DX推進体制整備加算3：<span class="num">6点</span></li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【医療情報取得加算】</strong></p>
+      <p>注6　<span class="removed">削除</span></p>
+
+      <p><strong>[電子的調剤情報連携体制整備加算]</strong></p>
+      <p>注13　医療DX推進に係る体制として別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局（注2に規定する別に厚生労働大臣が定める保険薬局を除く。）において調剤を行った場合は、<strong>電子的調剤情報連携体制整備加算</strong>として、<strong>月1回に限り、<span class="num pts">8点</span></strong>を所定点数に加算する。</p>
+
+      <p><strong>[施設基準（通知）]</strong></p>
+      <p>（7）電子的調剤情報連携体制整備加算を算定する月の3月前の件数ベースマイナ保険証利用率が、<strong>30%以上</strong>である。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P28 ========== -->
+<h2 id="p28">P28. 薬局における服薬指導等の業務に対する主な見直し項目</h2>
+
+<div class="card">
+  <div class="summary">4つの方向性で見直し：①かかりつけ薬剤師の推進、②訪問薬剤管理の推進、③残薬対策・一元的管理、④服薬指導の評価の充実。</div>
+
+  <h3>かかりつけ薬剤師の推進</h3>
+  <ul>
+    <li>かかりつけ薬剤師指導料を廃止し、実施した指導等に基づく評価の新設・見直し
+      <ul>
+        <li>かかりつけ薬剤師の電話等による服薬・残薬状況等の継続的な確認を評価<br>→ <strong class="added">かかりつけ薬剤師フォローアップ加算（50点）</strong>の新設</li>
+        <li>かかりつけ薬剤師の患家への訪問による服薬管理、残薬状況の確認等の実施、医療機関への情報提供を評価<br>→ <strong class="added">かかりつけ薬剤師訪問加算（230点）</strong>の新設</li>
+        <li>多剤服用患者について、服用状況の一元的、継続的な把握を通じて、包括的な薬物治療の評価・介入を実践する取組を評価<br>→ <strong class="changed">服用薬剤調整支援料2（1,000点）</strong>の見直し</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>訪問薬剤管理指導の推進</h3>
+  <ul>
+    <li>在宅患者訪問薬剤管理指導料の見直し
+      <ul>
+        <li>在宅患者訪問薬剤管理指導料の算定間隔 <span class="changed">6日以上から週1回算定</span>に見直し</li>
+      </ul>
+    </li>
+    <li>医師と同時訪問した際の評価
+      <ul>
+        <li>ポリファーマシー対策及び残薬対策を推進する観点から、医師及び薬剤師による同時訪問を評価<br>→ <strong class="added">訪問薬剤管理医師同時指導料（150点）</strong>の新設</li>
+      </ul>
+    </li>
+    <li>複数名で訪問した際の評価
+      <ul>
+        <li>行動面での運動興奮等がみられる患者に対する複数名訪問を評価<br>→ <strong class="added">複数名薬剤管理指導訪問料（300点）</strong>の新設</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>残薬対策・一元的管理の推進</h3>
+  <ul>
+    <li>残薬調整した場合の評価の新設
+      <ul>
+        <li>患者又はその家族等から残薬状況の聞き取りを行い、残薬調整を実施した場合を評価<br>→ <strong class="added">調剤時残薬調整加算（50点／30点）</strong>の新設</li>
+        <li>服用薬剤の一元的管理に基づく薬剤調整を評価<br>→ <strong class="added">薬学的有害事象等防止加算（50点／30点）</strong>の新設</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>服薬指導の評価の充実</h3>
+  <ul>
+    <li>吸入薬指導加算の対象疾患の拡大
+      <ul><li><span class="changed">インフルエンザ患者に対する吸入薬指導も評価</span></li></ul>
+    </li>
+    <li>バイオ後続品の説明時の評価
+      <ul><li>バイオ後続品の選択に係る患者への説明を評価<br>→ 特定薬剤管理指導料3 ロの<span class="changed">評価対象に追加</span></li></ul>
+    </li>
+    <li>乳幼児の無菌製剤処理加算の対象を小児まで拡大
+      <ul><li><span class="changed">6歳未満から15歳未満への対象年齢の引き上げ</span></li></ul>
+    </li>
+  </ul>
+  <p class="note">※ 在宅患者の場合又はかかりつけ薬剤師が実施する場合</p>
+</div>
+
+<!-- ========== P30 ========== -->
+<h2 id="p30">P30. かかりつけ薬剤師に対する評価の見直し</h2>
+
+<div class="card">
+  <div class="summary">かかりつけ薬剤師機能の普及及び患者によるかかりつけ薬剤師の選択を促進する観点から、かかりつけ薬剤師に対する評価を見直す。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【かかりつけ薬剤師指導料】</strong></p>
+      <p>かかりつけ薬剤師が、保険医と連携して患者の服薬状況を一元的・継続的に把握した上で患者に対して服薬指導等を行った場合<br><span class="num">76点</span></p>
+      <p><strong>【服薬管理指導料】</strong></p>
+      <ul>
+        <li>1 原則3月以内に再度処方箋を持参した患者の場合<br><span class="num">45点</span></li>
+        <li>2 1以外の患者の場合<br><span class="num">59点</span></li>
+        <li>3・4（略）</li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【かかりつけ薬剤師指導料】<span class="removed">削除</span></strong></p>
+      <p><strong>【服薬管理指導料】</strong></p>
+      <p>1 原則3月以内に再度処方箋を持参し手帳を提示した患者に対して行った場合</p>
+      <ul>
+        <li>① <span class="added">かかりつけ薬剤師が行った場合：<span class="num pts">45点</span></span></li>
+        <li>② ①以外の場合：<span class="num">45点</span></li>
+      </ul>
+      <p>2 1の患者以外の患者に対して行った場合</p>
+      <ul>
+        <li>① <span class="added">かかりつけ薬剤師が行った場合：<span class="num pts">59点</span></span></li>
+        <li>② ①以外の場合：<span class="num">59点</span></li>
+      </ul>
+      <p>3〜4（略）</p>
+    </div>
+  </div>
+
+  <h3>主な算定要件</h3>
+  <ol>
+    <li>1の①及び2の①は、患者又はその家族等が選択する、当該保険薬局の特定のかかりつけ薬剤師が当該患者（継続的及び一元的に服薬管理しているものに限る。）又はその家族等に対して必要な指導等を行った場合に、処方箋受付1回につき所定点数を算定する。なお、区分番号00に掲げる調剤基本料の注2に規定する別に厚生労働大臣が定める保険薬局においては、算定できない。</li>
+    <li>1の①及び2の①については、かかりつけ薬剤師以外の保険薬剤師が必要な指導等を行った場合に、処方箋受付1回につき所定点数を算定する。なお、区分番号00に掲げる調剤基本料の注2に規定する別に厚生労働大臣が定める保険薬局においては、算定できない。</li>
+    <li>1の患者であって手帳を提示しないものに対して、必要な指導等を行った場合は、2により算定する。</li>
+  </ol>
+
+  <h3>かかりつけ薬剤師として必要な指導等を行う保険薬剤師の要件</h3>
+  <ol>
+    <li>イ：施設基準の届出時点において、保険薬剤師として<strong>3年以上の保険薬局勤務経験</strong>がある。（保険医療機関の薬剤師としての勤務経験を1年以上有する場合、1年を上限として勤務経験の期間に含めることができる。）</li>
+    <li>ロ：当該保険薬局に<strong>週31時間以上</strong>（育児休業、介護休業等による措置が講じられ、当該保険薬剤師の所定労働時間が短縮された場合にあっては週24時間以上かつ週4日以上）勤務している。</li>
+    <li>ハ：施設基準の届出時点において、当該保険薬局に継続して<strong>6か月以上在籍</strong>している。（産前産後休業、育児休業又は介護休業から復職した場合（休業前と同一の保険薬局である場合に限る。）は、休業前の在籍期間を合算することができる。）</li>
+    <li>薬剤師認定制度認証機構が認証している研修認定制度等の研修認定を取得していること。</li>
+    <li>医療に係る地域活動の取組に参画していること。</li>
+  </ol>
+
+  <h3>施設基準の届出時点で満たすべきいずれかの要件</h3>
+  <ol>
+    <li>当該保険薬局に勤務する常勤の保険薬剤師（派遣労働者である者を含み、産前産後休業中、育児休業中又は介護休業中の者を除く。）について、当該保険薬局の在籍期間（産前産後休業、育児休業又は介護休業から復職した保険薬剤師の休業前の在籍期間を含む。）が<strong>平均して1年以上</strong>であることと。</li>
+    <li>当該保険薬局の<strong>管理薬剤師が、当該保険薬局に継続して3年以上</strong>在籍していること。</li>
+  </ol>
+  <p class="note">※ 令和8年5月31日までにかかりつけ薬剤師指導料に係る施設基準の届出を行っている場合は、同年11月30日までの間は2（1）を満たすものとみなす。</p>
+</div>
+
+<!-- ========== P31 ========== -->
+<h2 id="p31">P31. かかりつけ薬剤師による残薬解消に向けたフォローアップの評価の新設</h2>
+
+<div class="card">
+  <div class="summary">かかりつけ薬剤師が継続的な服薬指導や患家を訪問しての残薬対策を実施した場合の加算を新設。電話等によるフォローアップ（50点）と訪問（230点）の2種類。</div>
+
+  <h3><span class="tag tag-new">新設</span>かかりつけ薬剤師フォローアップ加算　<span class="pts">50点（3月に1回）</span></h3>
+  <h3><span class="tag tag-new">新設</span>かかりつけ薬剤師訪問加算　<span class="pts">230点（6月に1回）</span></h3>
+
+  <h4>対象患者</h4>
+  <p>服薬管理指導料1の①又は2の①を算定している患者</p>
+
+  <h4>算定要件</h4>
+  <p><strong>フォローアップ加算（注13）：</strong></p>
+  <p>区分番号14の2に掲げる外来服薬支援料1、区分番号14の3に掲げる服用薬剤調整支援料1若しくは2又は区分番号10の2に掲げる調剤管理料の調剤時残薬調整加算若しくは薬学的有害事象等防止加算を算定したものに対して、患者又はその家族等の求めに応じて、前回の調剤後、当該患者が再度処方箋を持参するまでの間に、<strong>かかりつけ薬剤師が電話等により、服薬状況や残薬状況等の継続的な確認及び必要な指導等を実施</strong>していた場合</p>
+
+  <p><strong>訪問加算（注14）：</strong></p>
+  <p>患者又はその家族等の求めに応じて、<strong>患家に訪問して、服用薬の服薬管理、残薬状況の確認等を行い、その結果を保険医療機関に情報提供</strong>した場合</p>
+
+  <h4>対象患者の詳細（直近6ヶ月以内に以下のいずれかを算定した患者）</h4>
+  <ul>
+    <li>外来服薬支援料1</li>
+    <li>服用薬剤調整支援料1 or 2</li>
+    <li>調剤時残薬調整加算</li>
+    <li>薬学的有害事象等防止加算</li>
+  </ul>
+</div>
+
+<!-- ========== P32 ========== -->
+<h2 id="p32">P32. かかりつけ薬剤師によるポリファーマシー患者への包括的介入の評価</h2>
+
+<div class="card">
+  <div class="summary">服用薬剤調整支援料2の点数を大幅に引上げ（110点→1,000点）。ただし、かかりつけ薬剤師が薬物療法の最適化支援を実施することが算定要件に追加。令和9年6月1日から適用。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【服用薬剤調整支援料】</strong></p>
+      <p>服用薬剤調整支援料2</p>
+      <ul>
+        <li>イ 別に厚生労働大臣が定める施設基準を満たす保険薬局において行った場合：<span class="num">110点</span></li>
+        <li>ロ イ以外の場合：<span class="num">90点</span></li>
+      </ul>
+      <h4>算定要件</h4>
+      <p>複数の保険医療機関から6種類以上の内服薬（特に規定するものを除く。）が処方されていたものについて、患者又はその家族等の求めに応じ、当該患者が服用中の薬剤について、一元的に把握した結果、重複投薬等が確認された場合であって、処方医に対して、保険薬剤師が当該重複投薬等の解消に係る提案を文書を用いて行った場合は、3月に1回に限り所定点数を算定する。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【服用薬剤調整支援料2】<span class="num pts">1,000点</span></strong></p>
+      <h4>算定要件</h4>
+      <p>複数の保険医療機関から6種類以上の内服薬（特に規定するものを除く。）が処方されている患者について、患者又はその家族等の求めに応じ、<strong>かかりつけ薬剤師（患者の服薬状況等に係る総合的な管理及び評価を行うために必要な研修を受けたものに限る。）</strong>が、当該患者の服用中の薬剤を継続的及び一元的に把握した結果、<strong>服用中の薬剤の調整を必要と認める場合であって、必要な評価等を実施した上で、処方医に対して、当該調整について文書を用いて提案した場合</strong>には、同一の患者に対して6月に1回に限り、かかりつけ薬剤師1人につき月4回まで所定点数を算定できる。</p>
+      <h4>適用日</h4>
+      <p><span class="changed">令和9年6月1日から適用する</span></p>
+    </div>
+  </div>
+
+  <h3>具体的に必要な実施事項（留意事項通知）</h3>
+  <ol>
+    <li>薬物治療に関する患者又はその家族等からの主観的情報の聴取</li>
+    <li>検査値等の薬物治療に必要な客観的情報の収集</li>
+    <li>服薬支援に必要な患者の生活状況及び意向に関する情報の聴取</li>
+    <li>各服用薬剤がもたらす治療効果及び有害事象等の評価</li>
+    <li>解決すべき薬剤関連問題の特定及び整理</li>
+    <li>服用薬剤調整後の観察計画及び対応案の立案</li>
+  </ol>
+
+  <h3>薬物療法を最適化するサイクル</h3>
+  <ol>
+    <li>関連情報の入手</li>
+    <li>現在の治療の評価</li>
+    <li>MRP/DRPの特定（MRP: Medication Related Problem、DRP: Drug Related Problem）</li>
+    <li>他の治療選択肢の評価</li>
+    <li>推奨案の提示</li>
+    <li>アウトカムのモニター</li>
+  </ol>
+</div>
+
+<!-- ========== P34 ========== -->
+<h2 id="p34">P34. 吸入薬指導加算について</h2>
+
+<div class="card">
+  <div class="summary">対象を「喘息又はCOPDの患者」から「吸入薬の投薬が行われている患者」に拡大。インフルエンザ患者の吸入薬も対象に。算定間隔は3月→6月に変更（こちらは見落とし注意）。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【吸入薬指導加算】</strong></p>
+      <p>喘息又は慢性閉塞性肺疾患の患者であって、吸入薬の投薬が行われているものに対して、当該患者若しくはその家族等又は保険医療機関の求めに応じて、当該患者の同意を得た上で、文書及び練習用吸入器等を用いて、必要な薬学的管理及び指導を行うとともに、保険医療機関に必要な情報を文書により提供した場合に算定</p>
+      <p><span class="num">30点 / 3月に1回まで</span></p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【吸入薬指導加算】</strong></p>
+      <p><span class="changed">吸入薬の投薬が行われている患者に対して</span>、当該患者若しくはその家族等又は保険医療機関の求めに応じて、当該患者の同意を得た上で、文書及び練習用吸入器等を用いて、必要な薬学的管理及び指導を行うとともに、保険医療機関に必要な情報を文書により提供した場合に算定</p>
+      <p><span class="num">30点 / <span class="changed">6月に1回まで</span></span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P35 ========== -->
+<h2 id="p35">P35. バイオ後続品使用促進に係る服薬指導の評価</h2>
+
+<div class="card">
+  <div class="summary">特定薬剤管理指導加算3 ロ（10点）の算定要件に、バイオ後続品の品質・有効性・安全性の説明を行った場合を追加。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【特定薬剤管理指導加算3】</strong></p>
+      <p>イ 特に安全性に関する説明が必要な場合として当該医薬品の医薬品リスク管理計画に基づき製造販売業者が作成した当該医薬品に係る安全管理等に関する資料を当該患者に対して最初に用いた場合<br><span class="num">5点</span></p>
+      <p>ロ 調剤前に医薬品の選択に係る情報が特に必要な患者に説明及び指導を行った場合<br><span class="num">10点</span></p>
+      <h4>主な算定要件（3）「ロ」</h4>
+      <ul>
+        <li>後発医薬品が存在する先発医薬品であって、一般名処方又は銘柄名処方された医薬品について、選定療養の対象となる先発医薬品を選択しようとする患者に対して説明を行った場合</li>
+        <li>医薬品の供給の状況が安定していないため、調剤時に前回調剤された銘柄の必要な数量が確保できず、前回調剤された銘柄から別の銘柄の医薬品に変更して調剤された薬剤の交付が必要となる患者に対して説明を行った場合</li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【特定薬剤管理指導加算3】</strong></p>
+      <p>イ 特に安全性に関する説明が必要な場合として当該医薬品の医薬品リスク管理計画に基づき製造販売業者が作成した当該医薬品に係る安全管理等に関する資料を当該患者に対して最初に用いた場合<br><span class="num">5点</span></p>
+      <p>ロ 調剤前に医薬品の選択に係る情報が特に必要な患者に説明及び指導を行った場合<br><span class="num">10点</span></p>
+      <h4>主な算定要件（3）「ロ」</h4>
+      <ul>
+        <li>後発医薬品が存在する先発医薬品であって、一般名処方又は銘柄名処方された医薬品について、選定療養の対象となる先発医薬品を選択しようとする患者に対して説明を行った場合</li>
+        <li>医薬品の供給の状況が安定していないため、調剤時に前回調剤された銘柄の必要な数量が確保できず、前回調剤された銘柄から別の銘柄の医薬品に変更して調剤された薬剤の交付が必要となる患者に対して説明を行った場合</li>
+        <li><span class="added">バイオ医薬品の一般名処方による処方箋の交付を受けた患者又はバイオ後続品が処方された患者に対して、バイオ後続品の品質、有効性、安全性等について説明を行った場合</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P37 ========== -->
+<h2 id="p37">P37. 訪問薬剤管理指導の円滑な実施に向けた見直し</h2>
+
+<div class="card">
+  <div class="summary">在宅患者訪問薬剤管理指導料の算定間隔を「中6日以上」から「週1回」に変更。夜間休日の連絡体制整備を要件に追加。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【在宅患者訪問薬剤管理指導料】[算定要件（通知）]</strong></p>
+      <p>（8）薬剤管理指導料を合わせて月2回以上算定する場合（末期の悪性腫瘍の患者、注射による麻薬の投与が必要な患者及び中心静脈栄養法の対象患者に対するものを除く。）は、算定する日の間隔は<strong>6日以上</strong>とする。末期の悪性腫瘍の患者、注射による麻薬の投与が必要な患者及び中心静脈栄養法の対象患者については、在宅患者オンライン薬剤管理指導料と合わせて週2回かつ月8回に限り算定できる。</p>
+      <p>（9）〜（13）略</p>
+      <p>（新設）</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【在宅患者訪問薬剤管理指導料】[算定要件（通知）]</strong></p>
+      <p>（8）在宅患者訪問薬剤管理指導料及び服薬管理指導料「4の②」を合わせて月2回以上算定する場合（末期の悪性腫瘍の患者、注射による麻薬の投与が必要な患者及び中心静脈栄養法の対象患者に対するものを除く。）の<strong>算定回数は、週1回を限度</strong>とする。末期の悪性腫瘍の患者、注射による麻薬の投与が必要な患者及び中心静脈栄養法の対象患者については、服薬管理指導料「4の②」と合わせて週2回かつ月8回に限り算定できる。</p>
+      <p>（9）〜（12）略</p>
+      <p>（13）<span class="added">当該保険薬局又は在宅協力薬局との連携により、休日、夜間を含む開局時間外であっても調剤及び訪問薬剤管理指導に対応できるよう、原則として初回の訪問薬剤管理指導時に（記載事項に変更があった場合はその都度）、当該保険薬局の保険薬剤師と連絡がとれる連絡先電話番号や、緊急時の注意事項（在宅協力薬局との連携による、休日、夜間を含む開局時間外に調剤及び訪問薬剤管理指導に対応できる体制を整備している保険薬局においては、在宅協力薬局の所在地、名称、連絡先電話番号等を含む。）等について、事前に患者又はその家族等に対して説明の上、文書（これらの事項が薬袋に記載されている場合を含む。）により交付すること。また、やむを得ない事由により、患者又はその家族等からの電話等による問い合わせに応じることができなかった場合は、速やかに折り返しの連絡を行うこと。</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P38 ========== -->
+<h2 id="p38">P38. 医師と薬剤師の同時訪問の推進</h2>
+
+<div class="card">
+  <div class="summary">在宅医療におけるポリファーマシー対策及び残薬対策を推進する観点から、医師及び薬剤師による患家への同時訪問に対する評価を新設。</div>
+
+  <h3><span class="tag tag-new">新設</span>訪問薬剤管理医師同時指導料　<span class="pts">150点（6月に1回）</span></h3>
+
+  <h4>算定要件</h4>
+  <p>在宅での療養を行っている患者であって、通院が困難な者に対して、当該患者の同意を得て、当該患者に対して在宅患者訪問薬剤管理指導又は居宅療養管理指導を実施している保険薬剤師が、訪問診療を実施している保険医療機関の保険医と同時に訪問を行うとともに、薬学的管理及び指導を行った場合に、<strong>6月に1回に限り</strong>算定する。</p>
+
+  <h4>保険医の定義</h4>
+  <p>所属する保険医療機関において在宅時医学総合管理料を算定する当該患家の患者の主治医</p>
+
+  <h4>算定対象患者</h4>
+  <ol>
+    <li>在宅患者訪問薬剤管理指導料を算定している（単一建物診療患者が1人の場合）</li>
+    <li>在宅患者緊急訪問薬剤管理指導料を算定している患者（単一建物居住者が1人の場合に限る。）</li>
+    <li>居宅療養管理指導費（薬局の薬剤師が行う場合に限り、単一建物居住者が1人の場合に限る。）を算定している患者</li>
+    <li>介護予防居宅療養管理指導費（薬局の薬剤師が行う場合に限り、単一建物居住者が1人の場合に限る。）を算定している患者</li>
+  </ol>
+</div>
+
+<!-- ========== P39 ========== -->
+<h2 id="p39">P39. 複数名による訪問薬剤管理の評価の新設</h2>
+
+<div class="card">
+  <div class="summary">行動面での運動興奮等がみられる状態にある患者に対する保険薬剤師による訪問薬剤管理指導において、薬剤管理指導のために他の者（薬剤師以外の者も含む。）と同時に複数名で患者宅に訪問する場合の評価を新設。</div>
+
+  <h3><span class="tag tag-new">新設</span>複数名薬剤管理指導訪問料　<span class="pts">300点</span></h3>
+
+  <h4>対象患者</h4>
+  <p>通院が困難な患者のうち、医師が複数名訪問の必要性があると認めるもの</p>
+
+  <h4>算定要件</h4>
+  <p>在宅での療養を行っている患者であって、通院が困難な者に対して、当該患者の訪問薬剤管理指導を実施している保険薬局の保険薬剤師が、患者又はその家族等に同意を得て、当該保険薬局又は在宅協力薬局に勤務する職員とともに複数名で訪問した上で、必要な薬学的管理及び指導を行った場合に算定する。</p>
+
+  <h4>算定対象患者</h4>
+  <ol>
+    <li>在宅患者訪問薬剤管理指導料を算定している患者（単一建物診療患者が1人の場合に限る。）</li>
+    <li>在宅患者緊急訪問薬剤管理指導料を算定している患者（単一建物診療患者が1人の場合に限る。）</li>
+    <li>居宅療養管理指導費（薬局の薬剤師が行う場合に限り、単一建物居住者が1人の場合に限る。）を算定している患者</li>
+    <li>介護予防居宅療養管理指導費（薬局の薬剤師が行う場合に限り、単一建物居住者が1人の場合に限る。）を算定している患者</li>
+  </ol>
+
+  <p class="note">※「複数名訪問の必要性」については、保険薬局の保険薬剤師が訪問薬剤管理指導を行うに当たっての利便性に基づく理由によるものではなく、患者が興奮又は攻撃性を示すこと等により、保険薬剤師単独での訪問では当該指導の実施が担保できないおそれがある場合など、当該指導の安全かつ確実な実施を確保する観点から判断されるものであること。</p>
+</div>
+
+<!-- ========== P41 ========== -->
+<h2 id="p41">P41. 調剤管理料について</h2>
+
+<div class="card">
+  <div class="summary">内服薬の調剤管理料を、長期処方（28日分以上）とそれ以外（27日分以下）の2区分に見直し。調剤管理加算は廃止。短期処方の患者にとっては大幅な点数縮小（例：14日分 28点→10点）。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【調剤管理料】</strong></p>
+      <p>1 内服薬（浸煎薬及び湯薬を除く。）を調剤した場合（1剤につき）</p>
+      <ul>
+        <li>イ 7日分以下の場合<br><span class="num">4点</span></li>
+        <li>ロ 8日分以上14日分以下の場合<br><span class="num">28点</span></li>
+        <li>ハ 15日分以上28日分以下の場合<br><span class="num">50点</span></li>
+        <li>ニ 29日分以上の場合<br><span class="num">60点</span></li>
+      </ul>
+      <p>2 1以外の場合<br><span class="num">4点</span></p>
+
+      <p><strong>【調剤管理加算】</strong></p>
+      <p>複数の医療機関から6種類以上の内服薬が処方された患者が、薬局を初めて利用する場合又は2回目以降の利用において処方内容が変更された場合であって、当該患者が服用中の薬剤について必要な薬学的分析を行った場合の評価。</p>
+      <ul>
+        <li>イ 初めて処方箋を持参した場合<br><span class="num">3点</span></li>
+        <li>ロ 2回目以降に処方箋を持参した場合であって処方内容の変更により薬剤の変更又は追加があった場合<br><span class="num">3点</span></li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【調剤管理料】</strong></p>
+      <p>1 内服薬（内服用滴剤、浸煎薬、湯薬及び屯服薬であるものを除く。）を調剤した場合（1剤につき）</p>
+      <ul>
+        <li><span class="added">① 長期処方（28日分以上）の場合：<span class="num pts">60点</span></span></li>
+        <li><span class="added">② ①以外（27日分以下）の場合：<span class="num pts">10点</span></span></li>
+      </ul>
+      <p>2 1以外の場合：<span class="num pts">10点</span></p>
+
+      <p><strong>【調剤管理加算】<span class="removed">削除</span></strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P42 ========== -->
+<h2 id="p42">P42. 残薬調整を実施した場合の評価（新設）</h2>
+
+<div class="card">
+  <div class="summary">実効性の高い残薬対策を評価する観点から残薬調整に係る評価項目を新設。7日分以上相当の調剤日数変更が要件。在宅・かかりつけ薬剤師ケースは50点、その他は30点。</div>
+
+  <h3><span class="tag tag-new">新設</span>調剤時残薬調整加算</h3>
+
+  <h4>算定患者</h4>
+  <p>調剤管理料を算定する患者であって、飲み残した医薬品や飲み忘れた医薬品（残薬）が確認されたもの</p>
+
+  <h4>算定要件</h4>
+  <p>患者又はその家族等からの情報等に基づいて残薬が確認された患者において、残薬の調整のために処方医の指示の下に、<strong>7日分以上相当の調剤日数の変更</strong>が行われた場合、次に掲げる点数をそれぞれ所定点数に加算する。</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>条件</th><th>点数</th></tr>
+      <tr class="row-new"><td>①</td><td>在宅患者へ処方箋を交付する前に処方内容を処方医に相談し、処方に係る提案が反映された処方箋を受け付けた場合</td><td class="num pts">50点</td></tr>
+      <tr class="row-new"><td>②</td><td>在宅患者に対して実施した場合（①の場合を除く。）</td><td class="num pts">50点</td></tr>
+      <tr class="row-new"><td>③</td><td>かかりつけ薬剤師により調剤日数の変更が行われた場合（①又は②の場合を除く。）</td><td class="num pts">50点</td></tr>
+      <tr class="row-new"><td>④</td><td>①から③まで以外の場合</td><td class="num pts">30点</td></tr>
+    </table>
+  </div>
+
+  <p class="note">※ 6日分以下の調剤日数変更についてはその理由を調剤報酬明細書に明記する必要がある。</p>
+
+  <h4>保険薬局が調剤時に残薬を確認した場合の対応</h4>
+  <ul>
+    <li>保険医療機関へ疑義照会した上で調剤</li>
+    <li><span class="added">調剤する薬剤を減量した上で、保険医療機関へ情報提供</span>（処方箋様式の見直しによる新たな対応）</li>
+  </ul>
+</div>
+
+<!-- ========== P43 ========== -->
+<h2 id="p43">P43. 薬剤調整を実施した場合の評価（新設）</h2>
+
+<div class="card">
+  <div class="summary">服用薬剤の一元管理に基づく薬剤調整に係る評価項目を新設。残薬以外の薬学的観点からの処方変更（重複投薬等）が対象。点数構造は調剤時残薬調整加算と同じ。</div>
+
+  <h3><span class="tag tag-new">新設</span>薬学的有害事象等防止加算</h3>
+
+  <h4>主な算定要件</h4>
+  <p><strong>対象患者：</strong>調剤管理料を算定する患者であって、処方医に確認すべき点（残薬に係るものを除く。）がある処方箋が交付された患者。</p>
+
+  <h4>算定要件</h4>
+  <p>薬剤服用歴、地域における医療及び介護の総合的な確保の促進に関する法律に基づく電磁的記録をもって作成された処方箋の仕組みを用いた重複投薬の確認等に基づき、処方医に対する照会（残薬調整に係るものを除く。）の結果、処方に変更が行われた場合は、次に掲げる点数をそれぞれ所定点数に加算する。</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>区分</th><th>条件</th><th>点数</th></tr>
+      <tr class="row-new"><td>①</td><td>在宅患者へ処方箋を交付する前に処方内容を処方医に相談し、処方に係る提案が反映された処方箋を受け付けた場合</td><td class="num pts">50点</td></tr>
+      <tr class="row-new"><td>②</td><td>在宅患者について処方に変更が行われた場合（①の場合を除く）</td><td class="num pts">50点</td></tr>
+      <tr class="row-new"><td>③</td><td>かかりつけ薬剤師による照会の結果、処方に変更が行われた場合（①及び②の場合を除く）</td><td class="num pts">50点</td></tr>
+      <tr class="row-new"><td>④</td><td>①から③まで以外の場合</td><td class="num pts">30点</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ========== P44 ========== -->
+<h2 id="p44">P44. 重複投薬・相互作用等防止加算等の見直しについて</h2>
+
+<div class="card">
+  <div class="summary">調剤時残薬調整加算と薬学的有害事象等防止加算の新設に伴い、重複投薬・相互作用等防止加算を廃止。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【重複投薬・相互作用等防止加算】</strong></p>
+      <ul>
+        <li>イ 残薬調整に係るもの以外の場合：<span class="num">40点</span></li>
+        <li>ロ 残薬調整に係るものの場合：<span class="num">20点</span></li>
+      </ul>
+      <p><strong>【在宅患者重複投薬・相互作用等防止管理料】</strong></p>
+      <p>1 処方箋に基づき処方医に処方内容を照会し、処方内容が変更された場合</p>
+      <ul>
+        <li>イ 残薬調整に係るもの以外の場合：<span class="num">40点</span></li>
+        <li>ロ 残薬調整に係るものの場合：<span class="num">20点</span></li>
+      </ul>
+      <p>2 患者へ処方箋を交付する前に処方医と処方内容を相談し、処方に係る提案が反映された処方箋を受け付けた場合</p>
+      <ul>
+        <li>イ 残薬調整に係るもの以外の場合：<span class="num">40点</span></li>
+        <li>ロ 残薬調整に係るものの場合：<span class="num">20点</span></li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【重複投薬・相互作用等防止加算】<span class="removed">削除</span></strong></p>
+      <p><strong>【在宅患者重複投薬・相互作用等防止管理料】<span class="removed">削除</span></strong></p>
+      <p style="margin-top:14px;">→ 機能は<strong>調剤時残薬調整加算</strong>と<strong>薬学的有害事象等防止加算</strong>に分割・統合される。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P46 ========== -->
+<h2 id="p46">P46. 小児用薬剤の無菌製剤処理に対する評価の見直し</h2>
+
+<div class="card">
+  <div class="summary">15歳未満の小児に対しても無菌製剤処理における投与量調整が発生することを踏まえ、評価対象を6歳未満から15歳未満に拡大。中心静脈栄養法用輸液の点数を137点→237点に引き上げ。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【薬剤調製料】</strong></p>
+      <p>注2　注射薬について、別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局において、中心静脈栄養法用輸液、抗悪性腫瘍剤又は麻薬につき無菌製剤処理を行った場合は、無菌製剤処理加算として、1日につきそれぞれ<span class="num">69点、79点又は69点</span>（<span class="changed">6歳未満の乳幼児の場合にあっては、1日につきそれぞれ137点、147点又は137点</span>）を所定点数に加算する。</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【薬剤調製料】</strong></p>
+      <p>注2　注射薬について、別に厚生労働大臣が定める施設基準に適合しているものとして地方厚生局長等に届け出た保険薬局において、中心静脈栄養法用輸液、抗悪性腫瘍剤又は麻薬につき無菌製剤処理を行った場合は、無菌製剤処理加算として、1日につきそれぞれ<span class="num">69点、79点又は69点</span>（<span class="added">15歳未満の小児の場合にあっては、1日につきそれぞれ<span class="num pts">237点</span>、147点又は137点</span>）を所定点数に加算する。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P47 ========== -->
+<h2 id="p47">P47. 調剤報酬の簡素化（オンライン関連の指導料の見直し）</h2>
+
+<div class="card">
+  <div class="summary">在宅患者オンライン薬剤管理指導料と在宅患者緊急オンライン薬剤管理指導料を廃止し、服薬管理指導料の「情報通信機器を用いた服薬指導」に一本化。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【在宅患者訪問薬剤管理指導料】<br>在宅患者オンライン薬剤管理指導料</strong>：<span class="num">59点</span></p>
+      <p><strong>【在宅患者訪問薬剤管理指導料】<br>在宅患者緊急オンライン薬剤管理指導料</strong>：<span class="num">59点</span></p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【在宅患者訪問薬剤管理指導料】<br>在宅患者オンライン薬剤管理指導料：<span class="removed">削除</span></strong></p>
+      <p><strong>【在宅患者訪問薬剤管理指導料】<br>在宅患者緊急オンライン薬剤管理指導料：<span class="removed">削除</span></strong></p>
+
+      <p style="margin-top:14px;"><strong>【服薬管理指導料】</strong></p>
+      <p>1〜3（略）</p>
+      <p>4 情報通信機器を用いた服薬指導を行った場合</p>
+      <ul>
+        <li>① 原則3月以内に再度処方箋を提出した患者に対して行った場合：<span class="num">45点</span></li>
+        <li>② <span class="added">在宅で療養を行っている患者であって通院が困難なものに対して行った場合（③の場合を除く。）：<span class="num pts">59点</span></span></li>
+        <li>③ <span class="added">②のうち、患者の状態の急変等に伴い行った場合：<span class="num pts">59点</span></span></li>
+        <li>④ ①から③までの患者以外の患者に対して行った場合：<span class="num">59点</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P48 ========== -->
+<h2 id="p48">P48. 保険医療機関及び保険医療養担当規則等</h2>
+
+<div class="card">
+  <div class="summary">バイオ後続品の使用を促進する観点から、保険医療機関及び保険医療養担当規則等の一部改正を行う。</div>
+
+  <h3>第4　バイオ後続品の調剤の体制に関する事項</h3>
+  <ol>
+    <li><strong class="added">保険薬局は、バイオ後続品の備蓄に関する体制その他のバイオ後続品の調剤に必要な体制の確保に努めなければならないものとしたこと。</strong></li>
+    <li>保険薬剤師は、保険医がバイオ医薬品の一般的名称を記載する処方箋を交付したときは、患者に対して、バイオ後続品に関する説明を適切に行わなければならないものとしたこと。この場合において、保険薬剤師は、バイオ後続品を調剤するよう努めなければならないものとしたこと。</li>
+    <li>先行バイオ医薬品とバイオ後続品の効能効果が異なるバイオ医薬品の一般的名称が記載された処方箋を受け付けた保険薬局の保険薬剤師は、後発医薬品の調剤と同様に、適切な対応を行うこと。</li>
+    <li>バイオ医薬品を含む注射薬について処方箋に銘柄名の記載がなされた場合は、保険薬局において処方医に事前に確認することなく含量違い又は類似する別剤形の後発医薬品に変更して調剤すること<span class="added">（変更調剤）はできない</span>ことに留意すること。</li>
+  </ol>
+</div>
+
+<!-- ========== P49 ========== -->
+<h2 id="p49">P49. 選定療養（薬剤師及び薬局に関係があるもの）</h2>
+
+<div class="card">
+  <div class="summary">長期収載品の選定療養について患者負担額を「薬価差の1/4」→「1/2」に倍増。時間外選定療養について薬局でも特別料金の徴収を可能とする。</div>
+
+  <h3>長期収載品の選定療養 ― 患者負担割合の引上げ</h3>
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【長期収載品の選定療養の患者負担額】</strong></p>
+      <p>後発医薬品のある先発医薬品の薬価から当該先発医薬品の後発医薬品の薬価を控除して得た価格に<span class="changed">四分の一</span>を乗じて得た価格を用いて診療報酬の算定方法の例により算定した点数に十円を乗じて得た額</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【長期収載品の選定療養の患者負担額】</strong></p>
+      <p>後発医薬品のある先発医薬品の薬価から当該先発医薬品の後発医薬品の薬価を控除して得た価格に<span class="added">二分の一</span>を乗じて得た価格を用いて診療報酬の算定方法の例により算定した点数に十円を乗じて得た額</p>
+    </div>
+  </div>
+
+  <h3>時間外選定療養 ― 薬局でも特別料金徴収可能に</h3>
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【厚生労働大臣が定める評価療養、患者申出療養及び選定療養】</strong></p>
+      <p>3　保険医療機関が表示する診療時間以外における診療</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【厚生労働大臣が定める評価療養、患者申出療養及び選定療養】</strong></p>
+      <p>3　保険医療機関<span class="added">又は保険薬局</span>が表示する診療時間<span class="added">又は開店時間</span>以外の時間における診察<span class="added">等</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P50 ========== -->
+<h2 id="p50">P50. 栄養保持を目的とした医薬品の保険給付の適正化</h2>
+
+<div class="card">
+  <div class="summary">入院外の患者にエンシュア等のたん白アミノ酸製剤（経腸栄養剤）を投薬する場合、保険給付対象を限定的にする。処方箋・診療報酬明細書への記載が必要。</div>
+
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <h4>現行</h4>
+      <p><strong>【第5部 投薬】</strong></p>
+      <p>通則 1〜5（略）</p>
+      <p>（新設）</p>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col diff-after">
+      <h4>改定後</h4>
+      <p><strong>【第5部 投薬】</strong></p>
+      <p>通則 1〜5（略）</p>
+      <p><strong>6</strong> <span class="added">入院中の患者以外の患者に対して、栄養保持を目的とした医薬品を投薬した場合は、区分番号F000に掲げる調剤料、区分番号F100に掲げる処方料、区分番号F200に掲げる薬剤、区分番号F400に掲げる処方箋料及び区分番号F500に掲げる調剤技術基本料は算定しない。ただし、当該患者が、手術後の患者である場合又は経管により栄養補給を行っている患者である場合はその旨を、必要な栄養を食事により摂取することが困難な患者である場合その他これに準ずる場合であって、医師が当該栄養保持を目的とした医薬品の投与が必要であると判断した患者に投薬する場合はその理由を処方箋及び診療報酬明細書に記載することで算定可能とする。</span></p>
+    </div>
+  </div>
+
+  <h3>給付対象とする条件（3つのうちいずれか）</h3>
+  <ol>
+    <li><strong>手術後の患者</strong>である場合 → その旨を記載</li>
+    <li><strong>経管により栄養補給を行っている患者</strong>である場合 → その旨を記載</li>
+    <li><strong>必要な栄養を食事により摂取することが困難な患者</strong>その他これに準ずる場合であって、医師が当該栄養保持を目的とした医薬品の投与が必要であると判断した患者 → その理由を記載</li>
+  </ol>
+
+  <h3>栄養保持を目的とした医薬品（2026年3月現在）</h3>
+  <ul>
+    <li>イノラス配合経腸用液</li>
+    <li>エネーボ配合経腸用液</li>
+    <li>エンシュア・H</li>
+    <li>エンシュア・リキッド</li>
+    <li>ツインラインNF配合経腸用液</li>
+    <li>ラコールNF配合経腸用液</li>
+  </ul>
+</div>
+
+<!-- ========== P52 ========== -->
+<h2 id="p52">P52. 施設基準の届出について</h2>
+
+<div class="card">
+  <div class="summary">新たに届出が必要な施設基準は5つ。改正された施設基準は、過去の届出内容から変更がない限り届出不要。電子的調剤情報連携体制整備加算は名称変更のみのため、算定中の薬局は新たな届出不要。</div>
+
+  <h3>新たに施設基準が創設されたもの（算定するために届出が必要）</h3>
+  <ul>
+    <li>調剤ベースアップ評価料</li>
+    <li>地域支援・医薬品供給対応体制加算</li>
+    <li>在宅薬学総合体制加算2 ①・②</li>
+    <li>バイオ後続品調剤体制加算</li>
+    <li>服薬管理指導料の注1</li>
+  </ul>
+
+  <h3>施設基準が改正されたもの（過去の届出内容から変更がない限り、届出不要）</h3>
+  <ul>
+    <li><strong>調剤基本料：</strong>区分等の変更がない場合は届出不要、門前薬局等立地依存減算（※調剤基本料と共に届出）</li>
+    <li><strong>在宅薬学総合体制加算1：</strong>
+      <ul>
+        <li>区分の変更がない場合は届出不要</li>
+        <li>令和8年6月1日より新たな施設基準に基づき算定する場合は、<strong>令和8年6月1日（最初の開庁日）まで</strong>に届出が必要</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>施設基準等の名称が変更されたが、令和8年5月31日において現に当該点数を算定していた保険医療機関及び保険薬局であれば新たに届出が必要でないもの</h3>
+  <ul>
+    <li>電子的調剤情報連携体制整備加算</li>
+  </ul>
+</div>
+
+<!-- ========== P53 ========== -->
+<h2 id="p53">P53. 施設基準の届出における主な実績要件の取扱い</h2>
+
+<div class="card">
+  <h3>新規の場合</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>施設基準</th><th>主な要件</th><th>実績要件の判断期間</th><th>適用期間</th><th>届出様式</th></tr>
+      <tr><td>調剤基本料</td><td>処方箋受付回数／処方箋集中率</td><td>指定当初は要件なし、その後3か月の実績（特別調剤基本料等に該当する場合を除く）</td><td>〜翌年5月末日まで</td><td>様式84</td></tr>
+      <tr><td>地域支援・医薬品供給対応体制加算</td><td>在宅患者への指導実績／服薬情報提供料 等</td><td>後発医薬品の調剤数量の割合については直近3か月の実績、その他の項目については直近1年の実績</td><td>〜翌年5月末日まで</td><td>様式87の3＋様式87の3の2</td></tr>
+      <tr><td>在宅薬学総合体制加算</td><td>在宅患者への指導実績</td><td>直近1年の実績</td><td>〜翌年5月末日まで</td><td>様式87の3の5</td></tr>
+    </table>
+  </div>
+
+  <h3>継続の場合</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>施設基準</th><th>主な要件</th><th>実績要件の判断期間</th><th>適用期間</th><th>届出のタイミング</th></tr>
+      <tr><td>調剤基本料</td><td>処方箋受付回数／処方箋集中率</td><td>前年5月1日から当年4月末日までの1年の実績（毎年5月に判断）</td><td>当年6月1日から翌年5月末日まで</td><td>区分変更時</td></tr>
+      <tr><td>地域支援・医薬品供給対応体制加算</td><td>在宅患者への指導実績／服薬情報提供料 等</td><td>後発医薬品の調剤数量の割合については直近3か月の実績、前年5月1日から当年4月末日までの1年の実績（毎年5月に判断）</td><td>当年6月1日から翌年5月末日まで</td><td>区分変更時</td></tr>
+      <tr><td>在宅薬学総合体制加算</td><td>在宅患者への指導実績</td><td>前年5月1日から当年4月末日までの1年の実績（毎年5月に判断）</td><td>当年6月1日から翌年5月末日まで</td><td>区分変更時</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ========== P54 ========== -->
+<h2 id="p54">P54. 減算に係る実績要件の取扱い</h2>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <tr><th>減算</th><th>主な要件</th><th>実績要件の判断期間</th><th>減算期間</th><th>届出方法</th></tr>
+      <tr><td>未妥結減算<br>（調剤基本料の注4に係る減算）</td>
+          <td>① 妥結率<br>② <span class="added">医療用医薬品の取引に係る状況及び流通改善に関する取組状況を未報告</span></td>
+          <td>① 4月1日から9月末日までの実績<br>② 11月末までに報告</td>
+          <td><strong>翌年6月1日から翌々年5月末日</strong>（次年度）<br>※②については、報告を行えば対象期間であっても減算の対象外となる</td>
+          <td>様式85</td></tr>
+      <tr><td>かかりつけ減算<br>（調剤基本料の注4に係る減算）</td>
+          <td>かかりつけ機能に係る基本的な業務の算定回数</td>
+          <td><strong>前年5月1日から当年4月末日</strong>までの1年の実績（毎年5月に判断）</td>
+          <td>当年6月1日から翌年5月末日（次年度）<br>※算定回数の実績を満たした場合は、対象期間であっても減算の対象外となる</td>
+          <td>届出不要<br>（随時、自局で判断）<br>※定例報告により状況を確認</td></tr>
+      <tr><td>手帳減算<br>（服薬管理指導料の注13）</td>
+          <td>手帳持参者の割合</td>
+          <td><strong>前年5月1日から当年4月末日</strong>までの1年の実績（毎年5月に判断）</td>
+          <td>随時<br>※手帳減算については直近3か月の割合が50%を上回った場合は減算の対象外となる</td>
+          <td>届出不要</td></tr>
+      <tr><td>後発医薬品減算<br>（調剤基本料の注8）</td>
+          <td>① 後発医薬品の調剤数量の割合<br>② 定例報告を未提出</td>
+          <td>① 直近3か月（毎月判断）</td>
+          <td>① 次月<br>② 次回報告月まで<br>※②については、報告を行えば対象期間であっても減算の対象外となる</td>
+          <td>届出不要</td></tr>
+      <tr class="row-new"><td>門前薬局等立地依存減算<br>（調剤基本料の注15）</td>
+          <td>① 多数の薬局が所在する地区または医療モールに係る立地<br>② 処方箋集中率</td>
+          <td><strong>前年5月1日から当年4月末日</strong>までの1年の実績（毎年5月に判断）</td>
+          <td>当年6月1日から翌年5月末日（次年度）<br>※②については、報告を行えば対象期間であっても減算の対象外となる</td>
+          <td>様式84<br>（調剤基本料の届出書にて届出）</td></tr>
+    </table>
+  </div>
+  <p class="note">「定例報告」は、<strong>8月</strong>に行う報告を指す。</p>
+</div>
+
+<!-- ========== P55-58 ========== -->
+<h2 id="p55">P55-58. 保険医療機関等電子申請・届出等システム</h2>
+
+<div class="card">
+  <div class="summary">各厚生（支）局あての申請・届出の一部はオンライン申請可能。324種の施設基準がオンラインで申請できる（R8.1.26時点）。</div>
+
+  <h3>オンライン申請の特徴</h3>
+  <ul>
+    <li><strong>いつでも申請可能で、即時受付されます。</strong>サービス時間内（月曜日〜土曜日（8時〜21時））であれば、いつでも提出可能です。オンライン申請した内容は即時に受付され、審査状況の確認が可能です。</li>
+    <li><strong>時間・費用が効率化できます。</strong>紙の申請様式を作成する時間や郵送にかかる時間が削減できます。郵送費用が節約でき、ペーパーレス化を図ることができます。</li>
+    <li><strong>再提出のリスクを軽減できます。</strong>システムが入力漏れや入力誤り等の最低限の入力チェック機能を備えているため、申請を行う前の点検が容易になり、差戻し等のリスクを軽減できます。</li>
+  </ul>
+
+  <h3>利用方法</h3>
+  <ul>
+    <li>「保険医療機関等電子申請・届出等システム」の利用にあたっては、オンライン請求ネットワークへ接続された端末と、専用のID・パスワードが必要です。</li>
+    <li>ID・パスワードが分からない場合、再発行が可能ですので各厚生（支）局のホームページのチャットボットからお問い合わせください。</li>
+  </ul>
+
+  <h3>申請の流れ</h3>
+  <ol>
+    <li>専用画面からログインし、申請したい届出等を検索後、作成する様式等を選択をします。</li>
+    <li>様式によっては添付にて申請を行っていただくものもございます。</li>
+    <li>紙の届出様式と同じものをオンライン申請画面にて作成いただき、そのまま各厚生（支）局へ届出を行うことが可能なため、郵送等のご負担が解消されます。</li>
+    <li>申請内容が電子で保管されるため、申請書の控えを紙で保存する必要はなくなります。</li>
+  </ol>
+
+  <p class="note">※令和8年度診療報酬改定後は、時間外対応加算は、時間外対応体制加算に名称が変わります。</p>
+  <p class="note">YouTube「厚生労働省公式チャンネル」内の再生リスト「保険医療機関等電子申請・届出等システムについて」では、システム利用のためのセットアップ手順を動画形式で確認できます。</p>
+</div>
+
+<!-- ========== P59 ========== -->
+<h2 id="p59">P59. 施設基準の届出について（締切のお願い）</h2>
+
+<div class="deadline">
+  ⚠ <strong>お願い</strong><br><br>
+  令和8年6月1日から算定を行うためには、<br>
+  <span style="font-size:1.25em;">令和8年5月7日 〜 6月1日（必着）</span><br>
+  までに、届出を行う保険薬局等の所在地を管轄する地方厚生（支）局の都道府県事務所へ届出が必要となりますので、ご注意願います。<br><br>
+  締切日直前に届出が集中することが予想されますので、できる限り早期にご提出いただくようお願いします。
+</div>
+
+<div class="disclaimer">
+  <strong>免責・注記</strong><br>
+  本ページは個人が学習目的で作成した詳細解説です。出典は厚生労働省「令和8年度診療報酬改定の概要【調剤】」（令和8年3月5日版、全59ページ）。<br>
+  解釈の誤りや要約による情報欠落を含む可能性があるため、<strong>算定要件・施設基準の最終確認は必ず正式な告示・通知をご参照ください</strong>。
+</div>
+
+<footer>
+  Source: 厚生労働省 保険局医療課<br>
+  本詳細版は2026年5月時点の公式PDFをもとに作成
+</footer>
+
+</div>
+
+<a href="#" class="back-to-top" aria-label="ページ上部へ">↑</a>
+
+</body>
+</html>
